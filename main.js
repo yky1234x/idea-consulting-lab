@@ -40,7 +40,7 @@ const UI_TEXT = {
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=1");
+    const res = await fetch("./data/portfolio.json?v=2");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
@@ -169,16 +169,22 @@ function renderCards() {
       .map((tag) => `<span class="tag">#${tag}</span>`)
       .join("");
 
+    const thumbSrc = item.image || "./assets/thumb_archive.jpg";
     el.innerHTML = `
-      <div>
-        <div class="card-top">
-          <span class="card-status">${item.status}</span>
-          <span class="card-arrow">${isExt ? "↗" : "→"}</span>
-        </div>
-        <h3 class="card-title">${title}</h3>
-        <p class="card-summary">${summary}</p>
+      <div class="card-thumb-wrap">
+        <img class="card-thumb" src="${thumbSrc}" alt="${title}" loading="lazy" />
       </div>
-      <div class="card-tags">${tagsHtml}</div>
+      <div class="card-content">
+        <div>
+          <div class="card-top">
+            <span class="card-status">${item.status}</span>
+            <span class="card-arrow">${isExt ? "↗" : "→"}</span>
+          </div>
+          <h3 class="card-title">${title}</h3>
+          <p class="card-summary">${summary}</p>
+        </div>
+        <div class="card-tags">${tagsHtml}</div>
+      </div>
     `;
     grid.appendChild(el);
   });

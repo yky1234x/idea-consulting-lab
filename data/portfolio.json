@@ -20,9 +20,15 @@
       "titleEn": "Garak Market Yoobaksa 3D Fruit Mall",
       "summaryKo": "매일 아침 가락시장 경매 데이터와 당도 실측(Brix)을 연동해 운영하는 3D 인터랙티브 과일·농산물 마켓. 겨울 야간 조명·자동 재고 동기화 탑재.",
       "summaryEn": "3D interactive fruit & produce market synced daily with Garak Market auction data and measured Brix sweetness.",
-      "tags": ["Three.js", "3D 커머스", "당도실측", "일일자동안정화"],
+      "tags": [
+        "Three.js",
+        "3D 커머스",
+        "당도실측",
+        "일일자동안정화"
+      ],
       "type": "external",
-      "url": "https://yky1234x.github.io/garak-live-market/"
+      "url": "https://yky1234x.github.io/garak-live-market/",
+      "image": "./assets/thumb_fruit_3d.jpg"
     },
     {
       "id": "garak-multi-mall",
@@ -35,9 +41,15 @@
       "titleEn": "Garak Mall Seafood & Meat 3D Hub",
       "summaryKo": "실제 입점 상점 상호명 기반 3D 부티크 마켓. 배달(올피스 퀵)·점포 픽업·3층 차림식당 3가지 수령 방식과 AI 음성 안내 지원.",
       "summaryEn": "3D boutique mall built around real Garak Mall merchants with Allpis quick delivery, pickup, and 3F dining options.",
-      "tags": ["Three.js", "가락몰", "수산·축산", "올피스배송"],
+      "tags": [
+        "Three.js",
+        "가락몰",
+        "수산·축산",
+        "올피스배송"
+      ],
       "type": "external",
-      "url": "https://yky1234x.github.io/garak-market-malls-live/?v=9.8"
+      "url": "https://yky1234x.github.io/garak-market-malls-live/?v=9.8",
+      "image": "./assets/thumb_multi_mall.jpg"
     },
     {
       "id": "ai-hq-5agents",
@@ -50,9 +62,15 @@
       "titleEn": "5-Agent Autonomous AI HQ & Telegram Bridge",
       "summaryKo": "안전무(PM)·2팀장(개발)·3팀장(모바일 QA)·4팀장(법무·SEO)·5팀장(미디어) 5인 에이전트 협업 체계와 스마트폰 텔레그램 원격 지휘 시스템.",
       "summaryEn": "Five specialized AI agents coordinated with a local Telegram bridge for remote mobile command and automated QA.",
-      "tags": ["Antigravity", "Telegram Bot", "멀티에이전트", "원격지휘"],
+      "tags": [
+        "Antigravity",
+        "Telegram Bot",
+        "멀티에이전트",
+        "원격지휘"
+      ],
       "type": "note",
-      "detailKo": "유박사 컴 메인 본부에서 Antigravity·Claude Code·Codex를 통합 운영하는 실전 AI 조직 체계입니다.\n\n• 안전무(총괄 PM): 요구사항 분배, 팀장 상호 검수 조율, 최종 보고\n• 2팀장(코딩·백엔드): 코드 구현, DB/결제/자동화, 문법·E2E 검증\n• 3팀장(디자인·모바일 QA): PC·모바일 레이아웃, 줄바꿈·겹침·이미지 잘림 사전 검수\n• 4팀장(리서치·법무·마케팅): SEO·AEO·GEO 최적화 및 표시광고법·저작권 0위반 검증\n• 5팀장(미디어 제작): 쇼츠 영상·AI 음성·BGM 에셋 제작\n\n외출 중에도 스마트폰 텔레그램(@yubaksa_agy_2026_bot)으로 작업을 지시하고 결과를 실시간 보고받습니다."
+      "detailKo": "유박사 컴 메인 본부에서 Antigravity·Claude Code·Codex를 통합 운영하는 실전 AI 조직 체계입니다.\n\n• 안전무(총괄 PM): 요구사항 분배, 팀장 상호 검수 조율, 최종 보고\n• 2팀장(코딩·백엔드): 코드 구현, DB/결제/자동화, 문법·E2E 검증\n• 3팀장(디자인·모바일 QA): PC·모바일 레이아웃, 줄바꿈·겹침·이미지 잘림 사전 검수\n• 4팀장(리서치·법무·마케팅): SEO·AEO·GEO 최적화 및 표시광고법·저작권 0위반 검증\n• 5팀장(미디어 제작): 쇼츠 영상·AI 음성·BGM 에셋 제작\n\n외출 중에도 스마트폰 텔레그램(@yubaksa_agy_2026_bot)으로 작업을 지시하고 결과를 실시간 보고받습니다.",
+      "image": "./assets/thumb_ai_hq.jpg"
     },
     {
       "id": "cloud-pipeline",
@@ -65,9 +83,15 @@
       "titleEn": "Cloud Stock, Margin & Deploy Pipeline",
       "summaryKo": "GitHub Actions + 외부 스케줄러(cron-job.org) + Supabase DB로 PC가 꺼져 있어도 2시간마다 재고·품절을 점검하고 텔레그램으로 보고.",
       "summaryEn": "24/7 automated inventory check and deployment pipeline powered by GitHub Actions, cron-job.org, and Supabase.",
-      "tags": ["GitHub Actions", "Supabase", "cron-job.org", "무인운영"],
+      "tags": [
+        "GitHub Actions",
+        "Supabase",
+        "cron-job.org",
+        "무인운영"
+      ],
       "type": "note",
-      "detailKo": "경매일(월~금) 기준 08:30 / 12:40 / 16:00 자동 점검과 2시간 주기 클라우드 품절·재고 체크가 결합된 무인 운영 파이프라인입니다.\n\n• 경매 휴무일(토·일 및 지정 휴무일) 자동 인지\n• 도매가·마진 데이터는 비공개 저장소에만 격리, 공개 사이트에는 소비자 정찰가만 안전 배포\n• 변동 사항(신규 입고·품절·옵션가 변동)만 추려 텔레그램으로 즉시 요약 보고"
+      "detailKo": "경매일(월~금) 기준 08:30 / 12:40 / 16:00 자동 점검과 2시간 주기 클라우드 품절·재고 체크가 결합된 무인 운영 파이프라인입니다.\n\n• 경매 휴무일(토·일 및 지정 휴무일) 자동 인지\n• 도매가·마진 데이터는 비공개 저장소에만 격리, 공개 사이트에는 소비자 정찰가만 안전 배포\n• 변동 사항(신규 입고·품절·옵션가 변동)만 추려 텔레그램으로 즉시 요약 보고",
+      "image": "./assets/thumb_ai_hq.jpg"
     },
     {
       "id": "garak-apply",
@@ -80,9 +104,14 @@
       "titleEn": "Garak Mall Merchant Self-Onboarding",
       "summaryKo": "가락몰 수산·축산 상점주님이 스마트폰으로 3분 만에 점포 정보와 대표 메뉴를 등록할 수 있는 무인 입점 신청 페이지.",
       "summaryEn": "Mobile-first self-onboarding portal for Garak Mall seafood and meat merchants.",
-      "tags": ["입점신청", "상점주용", "자료실"],
+      "tags": [
+        "입점신청",
+        "상점주용",
+        "자료실"
+      ],
       "type": "external",
-      "url": "https://yky1234x.github.io/garak-market-malls-live/apply.html"
+      "url": "https://yky1234x.github.io/garak-market-malls-live/apply.html",
+      "image": "./assets/thumb_multi_mall.jpg"
     },
     {
       "id": "garak-b2b",
@@ -95,9 +124,14 @@
       "titleEn": "Garak Mall B2B & Wholesale Proposal",
       "summaryKo": "식당·기업 행사·단체 회식 고객을 위한 가락몰 수산·축산 대량 발주 및 맞춤 견적 안내 페이지.",
       "summaryEn": "Official B2B proposal and bulk ordering guide for restaurants and corporate events.",
-      "tags": ["B2B제안서", "단체주문", "자료실"],
+      "tags": [
+        "B2B제안서",
+        "단체주문",
+        "자료실"
+      ],
       "type": "external",
-      "url": "https://yky1234x.github.io/garak-market-malls-live/b2b.html"
+      "url": "https://yky1234x.github.io/garak-market-malls-live/b2b.html",
+      "image": "./assets/thumb_archive.jpg"
     },
     {
       "id": "garak-guides",
@@ -110,9 +144,14 @@
       "titleEn": "Garak Mall 3-in-1 Visitor & Delivery Guide",
       "summaryKo": "처음 방문하는 고객도 한눈에 이해하는 가락몰 1층 장보기, 송파·강남 올피스 퀵 단가표, 3층 초장집(차림식당) 이용 가이드.",
       "summaryEn": "Comprehensive guide covering 1F shopping, Allpis motorcycle delivery rates, and 3F dining halls.",
-      "tags": ["이용가이드", "올피스단가", "AEO·GEO"],
+      "tags": [
+        "이용가이드",
+        "올피스단가",
+        "AEO·GEO"
+      ],
       "type": "external",
-      "url": "https://yky1234x.github.io/garak-market-malls-live/guides.html"
+      "url": "https://yky1234x.github.io/garak-market-malls-live/guides.html",
+      "image": "./assets/thumb_multi_mall.jpg"
     },
     {
       "id": "garak-partners",
@@ -125,9 +164,14 @@
       "titleEn": "Garak Mall Partners & Collaboration",
       "summaryKo": "콘텐츠 크리에이터·지역 커뮤니티·기업 복지몰과의 협업 및 파트너스 제휴 안내 페이지.",
       "summaryEn": "Partnership program overview for creators, local communities, and corporate partners.",
-      "tags": ["파트너스", "제휴안내", "자료실"],
+      "tags": [
+        "파트너스",
+        "제휴안내",
+        "자료실"
+      ],
       "type": "external",
-      "url": "https://yky1234x.github.io/garak-market-malls-live/partners.html"
+      "url": "https://yky1234x.github.io/garak-market-malls-live/partners.html",
+      "image": "./assets/thumb_archive.jpg"
     },
     {
       "id": "yt-garakmall3d",
@@ -140,9 +184,14 @@
       "titleEn": "Garak Mall 3D YouTube (@garakmall3d)",
       "summaryKo": "온달수산·올레마당 등 가락몰 입점 상점의 제철 해산물·한우 쇼츠와 QR 바로가기 연동 영상 채널.",
       "summaryEn": "YouTube Shorts channel featuring Garak Mall seafood & meat shops with direct QR store links.",
-      "tags": ["유튜브쇼츠", "QR연동", "가락몰"],
+      "tags": [
+        "유튜브쇼츠",
+        "QR연동",
+        "가락몰"
+      ],
       "type": "external",
-      "url": "https://www.youtube.com/@garakmall3d"
+      "url": "https://www.youtube.com/@garakmall3d",
+      "image": "./assets/thumb_multi_mall.jpg"
     },
     {
       "id": "yt-yubaksamarket",
@@ -155,9 +204,14 @@
       "titleEn": "Yoobaksa Fruit Market YouTube (@yubaksamarket)",
       "summaryKo": "매일 아침 가락시장 제철 과일 당도 실측(Brix)과 선별 노하우를 짧고 명확하게 전달하는 공식 채널.",
       "summaryEn": "Official Shorts channel sharing daily Garak Market seasonal fruit Brix tests and selection tips.",
-      "tags": ["유튜브쇼츠", "당도실측", "과일마켓"],
+      "tags": [
+        "유튜브쇼츠",
+        "당도실측",
+        "과일마켓"
+      ],
       "type": "external",
-      "url": "https://www.youtube.com/@yubaksamarket"
+      "url": "https://www.youtube.com/@yubaksamarket",
+      "image": "./assets/thumb_fruit_3d.jpg"
     },
     {
       "id": "naver-blog",
@@ -170,9 +224,15 @@
       "titleEn": "Yoobaksa Official Naver Blog",
       "summaryKo": "플랫폼 규약 100% 준수 + SEO·AEO·GEO 3중 최적화로 발행하는 가락시장 실전 시세·제철 가이드·AI 구축 기록.",
       "summaryEn": "Official Naver Blog publishing SEO/AEO/GEO-optimized Garak Market guides and AI build logs.",
-      "tags": ["네이버블로그", "SEO", "AEO", "GEO"],
+      "tags": [
+        "네이버블로그",
+        "SEO",
+        "AEO",
+        "GEO"
+      ],
       "type": "external",
-      "url": "https://blog.naver.com/idealab77"
+      "url": "https://blog.naver.com/idealab77",
+      "image": "./assets/thumb_archive.jpg"
     },
     {
       "id": "project-checklist-doc",
@@ -185,9 +245,14 @@
       "titleEn": "2026 Dual-Project Diagnostic & Checklist",
       "summaryKo": "과일몰·수산축산몰의 완성도, 클라우드 자동화, PG 결제, 콘텐츠 발행 기준을 한눈에 정리한 본부 마스터 체크리스트.",
       "summaryEn": "Master HQ diagnostic checklist covering 3D malls, cloud automation, payments, and content compliance.",
-      "tags": ["종합보고서", "체크리스트", "아카이브"],
+      "tags": [
+        "종합보고서",
+        "체크리스트",
+        "아카이브"
+      ],
       "type": "note",
-      "detailKo": "아이디어컨설팅연구소가 운영하는 두 3D 커머스 프로젝트의 핵심 운영 기준입니다.\n\n1. 과일몰(garak-live-market)과 수산·축산몰(garak-multi-mall) 완전 분리 운영\n2. 플랫폼 규약 100% 준수 (유튜브 공식 API v3 / 네이버 블로그 95% AI 작성 + 5% 직접 발행)\n3. 모든 콘텐츠 SEO · AEO · GEO 3중 반영\n4. Supabase 클라우드 DB + GitHub Actions + cron-job.org 무인 안정화 체계 구축 완료"
+      "detailKo": "아이디어컨설팅연구소가 운영하는 두 3D 커머스 프로젝트의 핵심 운영 기준입니다.\n\n1. 과일몰(garak-live-market)과 수산·축산몰(garak-multi-mall) 완전 분리 운영\n2. 플랫폼 규약 100% 준수 (유튜브 공식 API v3 / 네이버 블로그 95% AI 작성 + 5% 직접 발행)\n3. 모든 콘텐츠 SEO · AEO · GEO 3중 반영\n4. Supabase 클라우드 DB + GitHub Actions + cron-job.org 무인 안정화 체계 구축 완료",
+      "image": "./assets/thumb_archive.jpg"
     }
   ]
 }
