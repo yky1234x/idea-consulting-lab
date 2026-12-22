@@ -91,7 +91,7 @@
       ],
       "type": "note",
       "detailKo": "경매일(월~금) 기준 08:30 / 12:40 / 16:00 자동 점검과 2시간 주기 클라우드 품절·재고 체크가 결합된 무인 운영 파이프라인입니다.\n\n• 경매 휴무일(토·일 및 지정 휴무일) 자동 인지\n• 도매가·마진 데이터는 비공개 저장소에만 격리, 공개 사이트에는 소비자 정찰가만 안전 배포\n• 변동 사항(신규 입고·품절·옵션가 변동)만 추려 텔레그램으로 즉시 요약 보고",
-      "image": "./assets/thumb_ai_hq.jpg"
+      "image": "./assets/thumb_cloud_pipeline.jpg"
     },
     {
       "id": "garak-apply",
@@ -111,7 +111,7 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/apply.html",
-      "image": "./assets/thumb_multi_mall.jpg"
+      "image": "./assets/thumb_apply.jpg"
     },
     {
       "id": "garak-b2b",
@@ -131,7 +131,7 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/b2b.html",
-      "image": "./assets/thumb_archive.jpg"
+      "image": "./assets/thumb_b2b.jpg"
     },
     {
       "id": "garak-guides",
@@ -151,7 +151,7 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/guides.html",
-      "image": "./assets/thumb_multi_mall.jpg"
+      "image": "./assets/thumb_guides.jpg"
     },
     {
       "id": "garak-partners",
@@ -171,7 +171,7 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/partners.html",
-      "image": "./assets/thumb_archive.jpg"
+      "image": "./assets/thumb_partners.jpg"
     },
     {
       "id": "yt-garakmall3d",
@@ -191,7 +191,7 @@
       ],
       "type": "external",
       "url": "https://www.youtube.com/@garakmall3d",
-      "image": "./assets/thumb_multi_mall.jpg"
+      "image": "./assets/thumb_yt_seafood.jpg"
     },
     {
       "id": "yt-yubaksamarket",
@@ -211,7 +211,7 @@
       ],
       "type": "external",
       "url": "https://www.youtube.com/@yubaksamarket",
-      "image": "./assets/thumb_fruit_3d.jpg"
+      "image": "./assets/thumb_yt_fruit.jpg"
     },
     {
       "id": "naver-blog",
@@ -232,7 +232,7 @@
       ],
       "type": "external",
       "url": "https://blog.naver.com/idealab77",
-      "image": "./assets/thumb_archive.jpg"
+      "image": "./assets/thumb_blog.jpg"
     },
     {
       "id": "project-checklist-doc",
