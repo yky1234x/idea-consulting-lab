@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아이디어컨설팅연구소 | 가락시장 3D 커머스 · AI 자동화 아카이브</title>
+  <meta name="description" content="아이디어컨설팅연구소(유박사) 공식 포트폴리오 및 자료실. 가락시장 유박사 3D 과일몰, 가락몰 수산·축산 3D 통합몰, AI 5인 자율 본부 자동화 아카이브." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "아이디어컨설팅연구소",
+    "alternateName": "Idea Consulting Lab · 가락시장 유박사",
+    "founder": {
+      "@type": "Person",
+      "name": "유지환"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "서울특별시 송파구 성내천로 331 (마천동, 3층)",
+      "addressCountry": "KR"
+    },
+    "sameAs": [
+      "https://yky1234x.github.io/garak-live-market/",
+      "https://yky1234x.github.io/garak-market-malls-live/",
+      "https://www.youtube.com/@garakmall3d",
+      "https://www.youtube.com/@yubaksamarket",
+      "https://blog.naver.com/idealab77"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="topbar-brand">
+        <span class="live-dot"></span>
+        <span>IDEA CONSULTING LAB · LIVE</span>
+      </a>
+      <div class="topbar-controls">
+        <button id="langToggle" class="lang-btn" type="button">KO / en</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div id="heroEyebrow" class="hero-eyebrow">IDEA CONSULTING LAB · ARCHIVE &amp; PORTFOLIO</div>
+      <h1 id="heroTitle">아이디어컨설팅연구소</h1>
+      <p id="heroTagline" class="hero-tagline">가락시장 3D 커머스 · AI 자율 자동화 · 실전 비즈니스 아카이브</p>
+      <div class="hero-links">
+        <a class="hero-link" href="https://yky1234x.github.io/garak-live-market/" target="_blank" rel="noopener">🍎 과일 3D 마켓 ↗</a>
+        <a class="hero-link" href="https://yky1234x.github.io/garak-market-malls-live/?v=9.8" target="_blank" rel="noopener">🐟🥩 수산·축산 3D몰 ↗</a>
+        <a class="hero-link" href="https://www.youtube.com/@garakmall3d" target="_blank" rel="noopener">🎬 유튜브 ↗</a>
+        <a class="hero-link" href="https://blog.naver.com/idealab77" target="_blank" rel="noopener">✍️ 네이버 블로그 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2 id="aboutLabel" class="section-label">ABOUT</h2>
+        <div class="about-body">
+          <p id="aboutP1"></p>
+          <p id="aboutP2"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 id="archiveLabel" class="section-label">PORTFOLIO &amp; ARCHIVE</h2>
+        <div class="archive-toolbar">
+          <div id="filterTabs" class="filter-tabs"></div>
+          <input id="searchInput" class="search-input" type="search" placeholder="프로젝트·자료 검색..." />
+        </div>
+        <div id="cardGrid" class="card-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        © 2026 아이디어컨설팅연구소 (대표 유지환 · 사업자등록번호 526-20-00271)<br />
+        서울특별시 송파구 성내천로 331 (마천동, 3층)
+      </div>
+      <div class="footer-links">
+        <a href="https://yky1234x.github.io/garak-live-market/" target="_blank" rel="noopener">과일몰</a>
+        <a href="https://yky1234x.github.io/garak-market-malls-live/?v=9.8" target="_blank" rel="noopener">수산·축산몰</a>
+        <a href="https://yky1234x.github.io/garak-market-malls-live/b2b.html" target="_blank" rel="noopener">B2B 제안서</a>
+        <a href="https://blog.naver.com/idealab77" target="_blank" rel="noopener">블로그</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div id="modalStatus" class="card-status" style="margin-bottom:6px;"></div>
+          <h3 id="modalTitle" class="card-title" style="margin-bottom:0;"></h3>
+        </div>
+        <button id="modalClose" class="modal-close" type="button" aria-label="닫기">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
