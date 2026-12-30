@@ -5,12 +5,8 @@ let portfolioData = null;
 
 const UI_TEXT = {
   ko: {
-    eyebrow: "IDEA CONSULTING LAB · ARCHIVE & PORTFOLIO",
+    eyebrow: "아이디어컨설팅연구소 · IDEA CONSULTING LAB",
     aboutLabel: "ABOUT",
-    aboutP1:
-      "아이디어컨설팅연구소(유박사)는 가락시장 현장의 실물 유통 경험에 3D 웹 커머스와 AI 자율 에이전트 기술을 결합해 직접 만들고 운영하는 실전 빌더 연구소입니다.",
-    aboutP2:
-      "5인 AI 자율 본부(멋쟁이들)와 함께 매일 새벽 경매 데이터 동기화, 3D 상점 구축, 무인 입점 시스템, SEO·AEO·GEO 콘텐츠 파이프라인을 실험하고 기록합니다.",
     archiveLabel: "PORTFOLIO & ARCHIVE",
     searchPlaceholder: "프로젝트·자료 검색...",
     all: "전체",
@@ -21,12 +17,8 @@ const UI_TEXT = {
     empty: "조건에 맞는 항목이 없습니다."
   },
   en: {
-    eyebrow: "IDEA CONSULTING LAB · ARCHIVE & PORTFOLIO",
+    eyebrow: "IDEA CONSULTING LAB",
     aboutLabel: "ABOUT",
-    aboutP1:
-      "Idea Consulting Lab (Yoobaksa) combines real-world Garak Market distribution with 3D web commerce and autonomous AI agent workflows.",
-    aboutP2:
-      "Together with our 5-agent AI HQ, we build and document daily auction data pipelines, 3D markets, merchant self-onboarding, and SEO/AEO/GEO content systems.",
     archiveLabel: "PORTFOLIO & ARCHIVE",
     searchPlaceholder: "Search projects & archive...",
     all: "All",
@@ -40,7 +32,7 @@ const UI_TEXT = {
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=4");
+    const res = await fetch("./data/portfolio.json?v=5");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
@@ -76,7 +68,7 @@ function renderAll() {
 
   document.getElementById("heroEyebrow").textContent = t.eyebrow;
   document.getElementById("heroTitle").textContent =
-    currentLang === "ko" ? s.brandKo : s.brandEn;
+    currentLang === "ko" ? s.personKo : s.personEn;
   document.getElementById("heroTagline").textContent =
     currentLang === "ko" ? s.taglineKo : s.taglineEn;
   document.getElementById("heroSubtitle").textContent =
@@ -89,8 +81,7 @@ function renderAll() {
   document.getElementById("modalClose").setAttribute(
     "aria-label", currentLang === "ko" ? "닫기" : "Close");
   document.getElementById("aboutLabel").textContent = t.aboutLabel;
-  document.getElementById("aboutP1").textContent = t.aboutP1;
-  document.getElementById("aboutP2").textContent = t.aboutP2;
+  renderAbout();
   document.getElementById("archiveLabel").textContent = t.archiveLabel;
   document.getElementById("searchInput").placeholder = t.searchPlaceholder;
   document.getElementById("langToggle").textContent =
@@ -98,6 +89,28 @@ function renderAll() {
 
   renderFilters();
   renderCards();
+}
+
+function renderAbout() {
+  const a = portfolioData.about;
+  const t = (x) => x[currentLang];
+  const cells = (list) =>
+    list.map((x) => `<li><h4>${t(x.title)}</h4><p>${t(x.text)}</p></li>`).join("");
+  document.getElementById("aboutRoot").innerHTML = `
+    <p class="about-lead">${t(a.lead)}</p>
+    <div class="about-body">${a.paragraphs.map((x) => `<p>${t(x)}</p>`).join("")}</div>
+    <h3 class="about-sub">${t(a.principlesLabel)}</h3>
+    <ul class="about-cells cols-3">${cells(a.principles)}</ul>
+    <h3 class="about-sub">${t(a.timelineLabel)}</h3>
+    <ol class="timeline">${a.timeline
+      .map((x) => `<li><span class="when">${t(x.when)}</span><span>${t(x.text)}</span></li>`)
+      .join("")}</ol>
+    <h3 class="about-sub">${t(a.ideasLabel)}</h3>
+    <ul class="about-cells cols-4">${cells(a.ideas)}</ul>
+    <h3 class="about-sub">${t(a.pressLabel)}</h3>
+    <ul class="press">${a.press
+      .map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener">${t(x.title)} ↗</a></li>`)
+      .join("")}</ul>`;
 }
 
 function renderFilters() {

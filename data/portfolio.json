@@ -2,13 +2,15 @@
   "site": {
     "brandKo": "아이디어컨설팅연구소",
     "brandEn": "Idea Consulting Lab",
-    "taglineKo": "가락시장 3D 커머스 · AI 자율 자동화 · 실전 비즈니스 아카이브",
-    "taglineEn": "Garak Market 3D Commerce · AI Autonomous Automation · Practical Business Archive",
+    "taglineKo": "사물을 15도만 달리 보면, 새로운 사업이 보입니다.",
+    "taglineEn": "Tilt your view by just 15 degrees and a new business appears.",
     "owner": "유지환 (유박사)",
     "bizNo": "526-20-00271",
     "address": "서울특별시 송파구 성내천로 331 (마천동, 3층)",
     "subtitleKo": "🍶 유박사와 막걸리 마시며 아이디어 논의하기",
-    "subtitleEn": "🍶 Talk ideas with Yoobaksa over makgeolli"
+    "subtitleEn": "🍶 Talk ideas with Yoobaksa over makgeolli",
+    "personKo": "아이디어컨설턴트 유상석",
+    "personEn": "Yoo Sang-seok, Idea Consultant"
   },
   "items": [
     {
@@ -324,5 +326,203 @@
       ],
       "detailEn": "Core operating standards for the two 3D commerce projects run by Idea Consulting Lab.\n\n1. The fruit mall (garak-live-market) and the seafood & meat mall (garak-multi-mall) are operated completely separately\n2. 100% compliance with platform rules (official YouTube API v3 / Naver Blog: 95% AI-written + 5% manual publishing)\n3. SEO, AEO, and GEO applied to all content\n4. Unattended operation built on Supabase cloud DB + GitHub Actions + cron-job.org"
     }
-  ]
+  ],
+  "about": {
+    "lead": {
+      "ko": "좋은 아이디어를 떠올리는 일과 그것을 실현하는 일은 전혀 다릅니다. 저는 그 사이를 잇는 일을 합니다.",
+      "en": "Having a good idea and making it real are two very different things. I work in the space between them."
+    },
+    "paragraphs": [
+      {
+        "ko": "건축설계사무소에서 10년을 일한 뒤 1996년 창업에 뛰어들었습니다. 건축 리노베이션, 컴퓨터 자재 납품, 아이디어 상품까지 여러 번 도전했고 여러 번 실패했습니다. 그 10년이 가장 큰 공부였습니다.",
+        "en": "After ten years in an architectural design office, I started my first business in 1996. Renovation, computer supplies, idea products: I tried many times and failed many times. That decade taught me the most."
+      },
+      {
+        "ko": "그 경험을 바탕으로 2000년대 중반부터 '아이디어컨설턴트'라는 이름으로 일했습니다. 당시 언론은 저를 '국내 최초 아이디어 컨설턴트'로 소개했습니다. 큰돈을 거는 창업보다 작게 시작해 시험해 보는 스몰 비즈니스를 권해 왔습니다.",
+        "en": "Building on that, I began working as an \"idea consultant\" in the mid-2000s, and the press introduced me as the first in Korea. Rather than betting big, I have always recommended small businesses you can start and test cheaply."
+      },
+      {
+        "ko": "지금은 AI를 새로운 도구로 삼아, 떠오른 아이디어를 직접 만들고 운영하며 기록합니다. 아래 작업들은 그 실험의 결과입니다.",
+        "en": "Today AI is my new tool. I build, run, and document my own ideas, and the projects below are the results of those experiments."
+      }
+    ],
+    "principlesLabel": {
+      "ko": "생각하는 방식",
+      "en": "How I think"
+    },
+    "principles": [
+      {
+        "title": {
+          "ko": "15도만 다르게",
+          "en": "Just 15 degrees"
+        },
+        "text": {
+          "ko": "완전히 새로운 것보다, 익숙한 것을 조금 다르게 보는 데서 시작합니다.",
+          "en": "Start by seeing the familiar slightly differently, not by inventing from nothing."
+        }
+      },
+      {
+        "title": {
+          "ko": "작게 시작하기",
+          "en": "Start small"
+        },
+        "text": {
+          "ko": "처음부터 모든 것을 걸지 않습니다. 감당할 수 있는 크기로 먼저 시험합니다.",
+          "en": "Never stake everything on the first try. Test at a size you can afford."
+        }
+      },
+      {
+        "title": {
+          "ko": "아이디어는 연습",
+          "en": "Ideas take practice"
+        },
+        "text": {
+          "ko": "타고난 재능이 아닙니다. 생활 속 불편을 꾸준히 들여다보면 누구나 늘 수 있습니다.",
+          "en": "It is not an inborn talent. Anyone can improve by paying attention to everyday inconveniences."
+        }
+      }
+    ],
+    "timelineLabel": {
+      "ko": "걸어온 길",
+      "en": "Timeline"
+    },
+    "timeline": [
+      {
+        "when": {
+          "ko": "~1996",
+          "en": "–1996"
+        },
+        "text": {
+          "ko": "건축설계사무소 10년 근무",
+          "en": "Ten years in an architectural design office"
+        }
+      },
+      {
+        "when": {
+          "ko": "1996",
+          "en": "1996"
+        },
+        "text": {
+          "ko": "첫 창업. 건축 리노베이션, 컴퓨터 자재 납품 사업",
+          "en": "First ventures: building renovation and computer supplies"
+        }
+      },
+      {
+        "when": {
+          "ko": "2000",
+          "en": "2000"
+        },
+        "text": {
+          "ko": "idea.co.kr 도메인으로 아이디어 상품 사업 운영",
+          "en": "Ran an idea-product business on the idea.co.kr domain"
+        }
+      },
+      {
+        "when": {
+          "ko": "2000년대 초",
+          "en": "Early 2000s"
+        },
+        "text": {
+          "ko": "냉면 전문점 모란각 대표 (2년)",
+          "en": "CEO of the cold-noodle brand Morangak (two years)"
+        }
+      },
+      {
+        "when": {
+          "ko": "2006",
+          "en": "2006"
+        },
+        "text": {
+          "ko": "MBC 라디오 〈김방희의 손에 잡히는 경제〉 '아이디어 컨설턴트 유상석입니다' 코너 출연",
+          "en": "Regular segment on the MBC Radio economy show hosted by Kim Bang-hee"
+        }
+      },
+      {
+        "when": {
+          "ko": "2006",
+          "en": "2006"
+        },
+        "text": {
+          "ko": "서울시 실전 창업스쿨 사후지도위원, 금오공대 창업 강의",
+          "en": "Follow-up mentor at Seoul City's startup school; startup lectures at Kumoh National Institute of Technology"
+        }
+      },
+      {
+        "when": {
+          "ko": "현재",
+          "en": "Now"
+        },
+        "text": {
+          "ko": "아이디어컨설팅연구소에서 AI 자동화, 3D 웹, 콘텐츠 실험",
+          "en": "AI automation, 3D web, and content experiments at Idea Consulting Lab"
+        }
+      }
+    ],
+    "ideasLabel": {
+      "ko": "그동안의 아이디어",
+      "en": "Ideas from the notebook"
+    },
+    "ideas": [
+      {
+        "title": {
+          "ko": "원샷 포장마차",
+          "en": "One-shot street bar"
+        },
+        "text": {
+          "ko": "퇴근길에 서서 딱 한 잔만. 소주 반병, 막걸리 한 잔씩 파는 이동식 포장마차.",
+          "en": "Standing room, just one drink on the way home: soju by the half bottle, makgeolli by the cup."
+        }
+      },
+      {
+        "title": {
+          "ko": "원형 티백",
+          "en": "Round tea bag"
+        },
+        "text": {
+          "ko": "자판기 종이컵으로 녹차를 마실 수 있게 만든 도넛 모양 티백.",
+          "en": "A doughnut-shaped tea bag that lets vending-machine cups serve green tea."
+        }
+      },
+      {
+        "title": {
+          "ko": "카드 종이컵",
+          "en": "Playing-card paper cup"
+        },
+        "text": {
+          "ko": "종이컵에 카드 무늬와 광고를 넣어, 커피 한 잔이 동료와의 게임이 됩니다.",
+          "en": "Card faces and ads printed on paper cups turn a coffee break into a game."
+        }
+      },
+      {
+        "title": {
+          "ko": "피크닉 소품 대여",
+          "en": "Picnic kit rental"
+        },
+        "text": {
+          "ko": "돗자리, 와인, 도시락을 담은 가방을 약속한 장소와 시간에 배달.",
+          "en": "A bag with a mat, wine, and lunch delivered to the spot at the agreed time."
+        }
+      }
+    ],
+    "pressLabel": {
+      "ko": "언론 기록",
+      "en": "Press"
+    },
+    "press": [
+      {
+        "title": {
+          "ko": "경향신문 · '스몰 비즈니스' 제안 아이디어 컨설턴트 (2006.4)",
+          "en": "Kyunghyang Shinmun · Interview on small business (Apr 2006, Korean)"
+        },
+        "url": "https://www.khan.co.kr/article/200604131531521"
+      },
+      {
+        "title": {
+          "ko": "뉴스와이어 · 국내 최초 아이디어 컨설턴트 인터뷰 (2006.3)",
+          "en": "Newswire · Interview with Korea's first idea consultant (Mar 2006, Korean)"
+        },
+        "url": "https://www.newswire.co.kr/newsRead.php?no=132823"
+      }
+    ]
+  }
 }
