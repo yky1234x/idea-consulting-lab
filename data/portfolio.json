@@ -334,16 +334,16 @@
     },
     "paragraphs": [
       {
-        "ko": "건축설계사무소에서 10년을 일한 뒤 1996년 창업에 뛰어들었습니다. 건축 리노베이션, 컴퓨터 자재 납품, 아이디어 상품까지 여러 번 도전했고 여러 번 실패했습니다. 그 10년이 가장 큰 공부였습니다.",
-        "en": "After ten years in an architectural design office, I started my first business in 1996. Renovation, computer supplies, idea products: I tried many times and failed many times. That decade taught me the most."
+        "ko": "첫 직업은 건축이었습니다. 설계사무소에서 약 10년을 일한 뒤 1996년 리노베이션 회사를 차렸고, 이후 아이디어 상품, 결제 보안 기기, 냉면 프랜차이즈까지 여러 사업을 세우고 운영했습니다. 실패도 많았고, 그만큼 배웠습니다.",
+        "en": "My first job was architecture. After about ten years in a design office I started a renovation company in 1996, then went on to build and run ventures in idea products, payment security devices, and a cold-noodle franchise. I failed often, and learned as much."
       },
       {
-        "ko": "그 경험을 바탕으로 2000년대 중반부터 '아이디어컨설턴트'라는 이름으로 일했습니다. 당시 언론은 저를 '국내 최초 아이디어 컨설턴트'로 소개했습니다. 큰돈을 거는 창업보다 작게 시작해 시험해 보는 스몰 비즈니스를 권해 왔습니다.",
-        "en": "Building on that, I began working as an \"idea consultant\" in the mid-2000s, and the press introduced me as the first in Korea. Rather than betting big, I have always recommended small businesses you can start and test cheaply."
+        "ko": "2000년대 중반부터는 '아이디어컨설턴트'라는 이름으로 방송과 강연, 창업 교육을 했습니다. 당시 언론은 저를 '국내 최초 아이디어 컨설턴트'로 소개했습니다. 큰돈을 거는 창업보다 작게 시작해 시험해 보는 스몰 비즈니스를 권해 왔습니다.",
+        "en": "From the mid-2000s I worked as an \"idea consultant\" in broadcasting, lectures, and startup education, and the press introduced me as the first in Korea. Rather than betting big, I have always recommended small businesses you can start and test cheaply."
       },
       {
-        "ko": "지금은 AI를 새로운 도구로 삼아, 떠오른 아이디어를 직접 만들고 운영하며 기록합니다. 아래 작업들은 그 실험의 결과입니다.",
-        "en": "Today AI is my new tool. I build, run, and document my own ideas, and the projects below are the results of those experiments."
+        "ko": "지금은 AI를 새로운 도구로 삼아, 떠오른 아이디어를 개발자 없이 직접 만들고 운영하며 기록합니다. 아래 작업들은 그 실험의 결과입니다.",
+        "en": "Today AI is my new tool. I build and run my own ideas without a developer and document them. The projects below are the results."
       }
     ],
     "principlesLabel": {
@@ -393,8 +393,8 @@
           "en": "–1996"
         },
         "text": {
-          "ko": "건축설계사무소 10년 근무",
-          "en": "Ten years in an architectural design office"
+          "ko": "신영 건축설계사무소, 건축설계 실무 약 10년",
+          "en": "About ten years of architectural design practice at Shinyoung"
         }
       },
       {
@@ -403,28 +403,38 @@
           "en": "1996"
         },
         "text": {
-          "ko": "첫 창업. 건축 리노베이션, 컴퓨터 자재 납품 사업",
-          "en": "First ventures: building renovation and computer supplies"
+          "ko": "리노베이션 회사 창업",
+          "en": "Founded a renovation company"
         }
       },
       {
         "when": {
-          "ko": "2000",
-          "en": "2000"
+          "ko": "1990년대~",
+          "en": "1990s–"
         },
         "text": {
-          "ko": "idea.co.kr 도메인으로 아이디어 상품 사업 운영",
-          "en": "Ran an idea-product business on the idea.co.kr domain"
+          "ko": "조선기획 설립. 원형 티백 등 아이디어 상품을 만들고 이탈리아·폴란드 제조사와 직접 계약",
+          "en": "Founded Chosun Planning; developed idea products such as the round tea bag and contracted directly with makers in Italy and Poland"
         }
       },
       {
         "when": {
-          "ko": "2000년대 초",
-          "en": "Early 2000s"
+          "ko": "2000~2003경",
+          "en": "c. 2000–2003"
         },
         "text": {
-          "ko": "냉면 전문점 모란각 대표 (2년)",
-          "en": "CEO of the cold-noodle brand Morangak (two years)"
+          "ko": "㈜아이디어랩 창업. 결제 보안 카드리더기 개발, 4억 원 투자 유치",
+          "en": "Founded Idealab Co.; built a payment security card reader and raised KRW 400 million"
+        }
+      },
+      {
+        "when": {
+          "ko": "2000년대",
+          "en": "2000s"
+        },
+        "text": {
+          "ko": "평양냉면 프랜차이즈 ㈜모란각 대표이사",
+          "en": "CEO of Morangak, a Pyongyang cold-noodle franchise"
         }
       },
       {
@@ -433,28 +443,28 @@
           "en": "2006"
         },
         "text": {
-          "ko": "MBC 라디오 〈김방희의 손에 잡히는 경제〉 '아이디어 컨설턴트 유상석입니다' 코너 출연",
-          "en": "Regular segment on the MBC Radio economy show hosted by Kim Bang-hee"
+          "ko": "MBC 라디오 〈김방희의 손에 잡히는 경제〉 고정 출연, 서울시 실전 창업스쿨 사후지도위원, 금오공대 창업 강의",
+          "en": "Regular guest on an MBC Radio economy show; mentor at Seoul City's startup school; startup lectures at Kumoh National Institute of Technology"
         }
       },
       {
         "when": {
-          "ko": "2006",
-          "en": "2006"
+          "ko": "2009~2013",
+          "en": "2009–2013"
         },
         "text": {
-          "ko": "서울시 실전 창업스쿨 사후지도위원, 금오공대 창업 강의",
-          "en": "Follow-up mentor at Seoul City's startup school; startup lectures at Kumoh National Institute of Technology"
+          "ko": "KT 인사팀 창업 컨설턴트. 6일 합숙형 창업교육 과정 설계·운영",
+          "en": "Startup consultant in KT's HR team; designed and ran a six-day residential startup course"
         }
       },
       {
         "when": {
-          "ko": "현재",
-          "en": "Now"
+          "ko": "2025~",
+          "en": "2025–"
         },
         "text": {
-          "ko": "아이디어컨설팅연구소에서 AI 자동화, 3D 웹, 콘텐츠 실험",
-          "en": "AI automation, 3D web, and content experiments at Idea Consulting Lab"
+          "ko": "YOOBAKSA AI 부업연구소. AI 업무 도구 5종 개발·테스트",
+          "en": "YOOBAKSA AI Side-Business Lab: building and testing five AI work tools"
         }
       }
     ],
@@ -501,6 +511,16 @@
         "text": {
           "ko": "돗자리, 와인, 도시락을 담은 가방을 약속한 장소와 시간에 배달.",
           "en": "A bag with a mat, wine, and lunch delivered to the spot at the agreed time."
+        }
+      },
+      {
+        "title": {
+          "ko": "글램핑 푸드 컨시어지",
+          "en": "Glamping food concierge"
+        },
+        "text": {
+          "ko": "장보기 없이 떠나는 캠핑. 예약하면 시장 식재료가 숙소로 배송됩니다.",
+          "en": "Camping without the grocery run: market ingredients delivered to your site when you book."
         }
       }
     ],

@@ -263,10 +263,6 @@ body {
   grid-template-columns: repeat(3, 1fr);
 }
 
-.about-cells.cols-4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-
 .about-cells li {
   border-top: 1px solid #4a4032;
   padding-top: 14px;
@@ -313,7 +309,7 @@ body {
   .about-cells.cols-3 {
     grid-template-columns: 1fr;
   }
-  .about-cells.cols-4 {
+  .about-cells.ideas {
     grid-template-columns: repeat(2, 1fr);
   }
   .timeline li {

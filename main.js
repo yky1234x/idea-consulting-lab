@@ -32,7 +32,7 @@ const UI_TEXT = {
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=5");
+    const res = await fetch("./data/portfolio.json?v=6");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
@@ -106,7 +106,7 @@ function renderAbout() {
       .map((x) => `<li><span class="when">${t(x.when)}</span><span>${t(x.text)}</span></li>`)
       .join("")}</ol>
     <h3 class="about-sub">${t(a.ideasLabel)}</h3>
-    <ul class="about-cells cols-4">${cells(a.ideas)}</ul>
+    <ul class="about-cells cols-3 ideas">${cells(a.ideas)}</ul>
     <h3 class="about-sub">${t(a.pressLabel)}</h3>
     <ul class="press">${a.press
       .map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener">${t(x.title)} ↗</a></li>`)
