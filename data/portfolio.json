@@ -6,7 +6,9 @@
     "taglineEn": "Garak Market 3D Commerce · AI Autonomous Automation · Practical Business Archive",
     "owner": "유지환 (유박사)",
     "bizNo": "526-20-00271",
-    "address": "서울특별시 송파구 성내천로 331 (마천동, 3층)"
+    "address": "서울특별시 송파구 성내천로 331 (마천동, 3층)",
+    "subtitleKo": "🍶 유박사와 막걸리 마시며 아이디어 논의하기",
+    "subtitleEn": "🍶 Talk ideas with Yoobaksa over makgeolli"
   },
   "items": [
     {
@@ -28,7 +30,13 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-live-market/",
-      "image": "./assets/thumb_fruit_3d.jpg"
+      "image": "./assets/thumb_fruit_3d.jpg",
+      "tagsEn": [
+        "Three.js",
+        "3D Commerce",
+        "Brix Tested",
+        "Daily Auto-Check"
+      ]
     },
     {
       "id": "garak-multi-mall",
@@ -36,7 +44,7 @@
       "category": "market",
       "categoryLabelKo": "3D 마켓",
       "categoryLabelEn": "3D Market",
-      "status": "LIVE · v9.8",
+      "status": "LIVE",
       "titleKo": "가락몰 수산·축산 3D 통합몰",
       "titleEn": "Garak Mall Seafood & Meat 3D Hub",
       "summaryKo": "실제 입점 상점 상호명 기반 3D 부티크 마켓. 배달(올피스 퀵)·점포 픽업·3층 차림식당 3가지 수령 방식과 AI 음성 안내 지원.",
@@ -48,8 +56,14 @@
         "올피스배송"
       ],
       "type": "external",
-      "url": "https://yky1234x.github.io/garak-market-malls-live/?v=9.8",
-      "image": "./assets/thumb_multi_mall.jpg"
+      "url": "https://yky1234x.github.io/garak-market-malls-live/",
+      "image": "./assets/thumb_multi_mall.jpg",
+      "tagsEn": [
+        "Three.js",
+        "Garak Mall",
+        "Seafood & Meat",
+        "Allpis Delivery"
+      ]
     },
     {
       "id": "ai-hq-5agents",
@@ -70,7 +84,14 @@
       ],
       "type": "note",
       "detailKo": "유박사 컴 메인 본부에서 Antigravity·Claude Code·Codex를 통합 운영하는 실전 AI 조직 체계입니다.\n\n• 안전무(총괄 PM): 요구사항 분배, 팀장 상호 검수 조율, 최종 보고\n• 2팀장(코딩·백엔드): 코드 구현, DB/결제/자동화, 문법·E2E 검증\n• 3팀장(디자인·모바일 QA): PC·모바일 레이아웃, 줄바꿈·겹침·이미지 잘림 사전 검수\n• 4팀장(리서치·법무·마케팅): SEO·AEO·GEO 최적화 및 표시광고법·저작권 0위반 검증\n• 5팀장(미디어 제작): 쇼츠 영상·AI 음성·BGM 에셋 제작\n\n외출 중에도 스마트폰 텔레그램(@yubaksa_agy_2026_bot)으로 작업을 지시하고 결과를 실시간 보고받습니다.",
-      "image": "./assets/thumb_ai_hq.jpg"
+      "image": "./assets/thumb_ai_hq.jpg",
+      "tagsEn": [
+        "Antigravity",
+        "Telegram Bot",
+        "Multi-Agent",
+        "Remote Command"
+      ],
+      "detailEn": "This is the working AI organization at Yoobaksa's main HQ, where Antigravity, Claude Code, and Codex are run together.\n\n• Director Ahn (lead PM): assigns requirements, coordinates cross-review between team leads, and delivers the final report\n• Team Lead 2 (coding & backend): code, DB, payments, automation, plus syntax and E2E checks\n• Team Lead 3 (design & mobile QA): pre-checks PC and mobile layouts for line breaks, overlaps, and cropped images\n• Team Lead 4 (research, legal & marketing): SEO, AEO, and GEO optimization, plus advertising-law and copyright checks\n• Team Lead 5 (media production): Shorts videos, AI voice, and BGM assets\n\nEven away from the office, work is assigned from a phone via Telegram and results are reported back in real time."
     },
     {
       "id": "cloud-pipeline",
@@ -91,7 +112,14 @@
       ],
       "type": "note",
       "detailKo": "경매일(월~금) 기준 08:30 / 12:40 / 16:00 자동 점검과 2시간 주기 클라우드 품절·재고 체크가 결합된 무인 운영 파이프라인입니다.\n\n• 경매 휴무일(토·일 및 지정 휴무일) 자동 인지\n• 도매가·마진 데이터는 비공개 저장소에만 격리, 공개 사이트에는 소비자 정찰가만 안전 배포\n• 변동 사항(신규 입고·품절·옵션가 변동)만 추려 텔레그램으로 즉시 요약 보고",
-      "image": "./assets/thumb_cloud_pipeline.jpg"
+      "image": "./assets/thumb_cloud_pipeline.jpg",
+      "tagsEn": [
+        "GitHub Actions",
+        "Supabase",
+        "cron-job.org",
+        "Unattended Ops"
+      ],
+      "detailEn": "An unattended pipeline that combines automatic checks at 08:30, 12:40, and 16:00 on auction days (Mon–Fri) with a cloud stock check every 2 hours.\n\n• Automatically recognizes auction holidays (weekends and designated days off)\n• Wholesale and margin data stay in a private repository; only consumer list prices are deployed to the public site\n• Only changes (new arrivals, sold-out items, option price changes) are summarized and reported instantly via Telegram"
     },
     {
       "id": "garak-apply",
@@ -111,7 +139,12 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/apply.html",
-      "image": "./assets/thumb_apply.jpg"
+      "image": "./assets/thumb_apply.jpg",
+      "tagsEn": [
+        "Onboarding",
+        "For Merchants",
+        "Archive"
+      ]
     },
     {
       "id": "garak-b2b",
@@ -131,7 +164,12 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/b2b.html",
-      "image": "./assets/thumb_b2b.jpg"
+      "image": "./assets/thumb_b2b.jpg",
+      "tagsEn": [
+        "B2B Proposal",
+        "Group Orders",
+        "Archive"
+      ]
     },
     {
       "id": "garak-guides",
@@ -151,7 +189,12 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/guides.html",
-      "image": "./assets/thumb_guides.jpg"
+      "image": "./assets/thumb_guides.jpg",
+      "tagsEn": [
+        "Visitor Guide",
+        "Allpis Rates",
+        "AEO·GEO"
+      ]
     },
     {
       "id": "garak-partners",
@@ -171,7 +214,12 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/partners.html",
-      "image": "./assets/thumb_partners.jpg"
+      "image": "./assets/thumb_partners.jpg",
+      "tagsEn": [
+        "Partners",
+        "Partnership",
+        "Archive"
+      ]
     },
     {
       "id": "yt-garakmall3d",
@@ -191,7 +239,12 @@
       ],
       "type": "external",
       "url": "https://www.youtube.com/@garakmall3d",
-      "image": "./assets/thumb_yt_seafood.jpg"
+      "image": "./assets/thumb_yt_seafood.jpg",
+      "tagsEn": [
+        "YouTube Shorts",
+        "QR Links",
+        "Garak Mall"
+      ]
     },
     {
       "id": "yt-yubaksamarket",
@@ -211,7 +264,12 @@
       ],
       "type": "external",
       "url": "https://www.youtube.com/@yubaksamarket",
-      "image": "./assets/thumb_yt_fruit.jpg"
+      "image": "./assets/thumb_yt_fruit.jpg",
+      "tagsEn": [
+        "YouTube Shorts",
+        "Brix Tested",
+        "Fruit Market"
+      ]
     },
     {
       "id": "naver-blog",
@@ -232,7 +290,13 @@
       ],
       "type": "external",
       "url": "https://blog.naver.com/idealab77",
-      "image": "./assets/thumb_blog.jpg"
+      "image": "./assets/thumb_blog.jpg",
+      "tagsEn": [
+        "Naver Blog",
+        "SEO",
+        "AEO",
+        "GEO"
+      ]
     },
     {
       "id": "project-checklist-doc",
@@ -252,7 +316,13 @@
       ],
       "type": "note",
       "detailKo": "아이디어컨설팅연구소가 운영하는 두 3D 커머스 프로젝트의 핵심 운영 기준입니다.\n\n1. 과일몰(garak-live-market)과 수산·축산몰(garak-multi-mall) 완전 분리 운영\n2. 플랫폼 규약 100% 준수 (유튜브 공식 API v3 / 네이버 블로그 95% AI 작성 + 5% 직접 발행)\n3. 모든 콘텐츠 SEO · AEO · GEO 3중 반영\n4. Supabase 클라우드 DB + GitHub Actions + cron-job.org 무인 안정화 체계 구축 완료",
-      "image": "./assets/thumb_archive.jpg"
+      "image": "./assets/thumb_archive.jpg",
+      "tagsEn": [
+        "Full Report",
+        "Checklist",
+        "Archive"
+      ],
+      "detailEn": "Core operating standards for the two 3D commerce projects run by Idea Consulting Lab.\n\n1. The fruit mall (garak-live-market) and the seafood & meat mall (garak-multi-mall) are operated completely separately\n2. 100% compliance with platform rules (official YouTube API v3 / Naver Blog: 95% AI-written + 5% manual publishing)\n3. SEO, AEO, and GEO applied to all content\n4. Unattended operation built on Supabase cloud DB + GitHub Actions + cron-job.org"
     }
   ]
 }

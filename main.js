@@ -40,7 +40,7 @@ const UI_TEXT = {
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=3");
+    const res = await fetch("./data/portfolio.json?v=4");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
@@ -79,6 +79,15 @@ function renderAll() {
     currentLang === "ko" ? s.brandKo : s.brandEn;
   document.getElementById("heroTagline").textContent =
     currentLang === "ko" ? s.taglineKo : s.taglineEn;
+  document.getElementById("heroSubtitle").textContent =
+    currentLang === "ko" ? s.subtitleKo : s.subtitleEn;
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-en]").forEach((el) => {
+    if (!el.dataset.ko) el.dataset.ko = el.textContent;
+    el.textContent = currentLang === "ko" ? el.dataset.ko : el.dataset.en;
+  });
+  document.getElementById("modalClose").setAttribute(
+    "aria-label", currentLang === "ko" ? "닫기" : "Close");
   document.getElementById("aboutLabel").textContent = t.aboutLabel;
   document.getElementById("aboutP1").textContent = t.aboutP1;
   document.getElementById("aboutP2").textContent = t.aboutP2;
@@ -136,7 +145,8 @@ function renderCards() {
         item.titleEn,
         item.summaryKo,
         item.summaryEn,
-        ...(item.tags || [])
+        ...(item.tags || []),
+        ...(item.tagsEn || [])
       ]
         .join(" ")
         .toLowerCase();
@@ -165,7 +175,7 @@ function renderCards() {
 
     const title = currentLang === "ko" ? item.titleKo : item.titleEn;
     const summary = currentLang === "ko" ? item.summaryKo : item.summaryEn;
-    const tagsHtml = (item.tags || [])
+    const tagsHtml = ((currentLang === "en" && item.tagsEn) || item.tags || [])
       .map((tag) => `<span class="tag">#${tag}</span>`)
       .join("");
 
@@ -195,7 +205,9 @@ function openModal(item) {
   document.getElementById("modalTitle").textContent =
     currentLang === "ko" ? item.titleKo : item.titleEn;
   document.getElementById("modalBody").textContent =
-    item.detailKo || item.summaryKo;
+    currentLang === "ko"
+      ? item.detailKo || item.summaryKo
+      : item.detailEn || item.summaryEn;
   document.getElementById("modalBackdrop").classList.add("open");
 }
 
