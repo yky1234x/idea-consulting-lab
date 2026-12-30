@@ -5,7 +5,7 @@ let portfolioData = null;
 
 const UI_TEXT = {
   ko: {
-    eyebrow: "아이디어컨설팅연구소 · IDEA CONSULTING LAB",
+    eyebrow: "IDEA CONSULTING LAB",
     aboutLabel: "ABOUT",
     archiveLabel: "PORTFOLIO & ARCHIVE",
     searchPlaceholder: "프로젝트·자료 검색...",
@@ -32,7 +32,7 @@ const UI_TEXT = {
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=6");
+    const res = await fetch("./data/portfolio.json?v=7");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
@@ -68,7 +68,7 @@ function renderAll() {
 
   document.getElementById("heroEyebrow").textContent = t.eyebrow;
   document.getElementById("heroTitle").textContent =
-    currentLang === "ko" ? s.personKo : s.personEn;
+    currentLang === "ko" ? s.brandKo : s.brandEn;
   document.getElementById("heroTagline").textContent =
     currentLang === "ko" ? s.taglineKo : s.taglineEn;
   document.getElementById("heroSubtitle").textContent =
@@ -82,6 +82,7 @@ function renderAll() {
     "aria-label", currentLang === "ko" ? "닫기" : "Close");
   document.getElementById("aboutLabel").textContent = t.aboutLabel;
   renderAbout();
+  renderPeople();
   document.getElementById("archiveLabel").textContent = t.archiveLabel;
   document.getElementById("searchInput").placeholder = t.searchPlaceholder;
   document.getElementById("langToggle").textContent =
@@ -91,26 +92,40 @@ function renderAll() {
   renderCards();
 }
 
+const tr = (x) => x[currentLang];
+const cellList = (list) =>
+  list.map((x) => `<li><h4>${tr(x.title)}</h4><p>${tr(x.text)}</p></li>`).join("");
+const paragraphs = (list) => list.map((x) => `<p>${tr(x)}</p>`).join("");
+
 function renderAbout() {
   const a = portfolioData.about;
-  const t = (x) => x[currentLang];
-  const cells = (list) =>
-    list.map((x) => `<li><h4>${t(x.title)}</h4><p>${t(x.text)}</p></li>`).join("");
   document.getElementById("aboutRoot").innerHTML = `
-    <p class="about-lead">${t(a.lead)}</p>
-    <div class="about-body">${a.paragraphs.map((x) => `<p>${t(x)}</p>`).join("")}</div>
-    <h3 class="about-sub">${t(a.principlesLabel)}</h3>
-    <ul class="about-cells cols-3">${cells(a.principles)}</ul>
-    <h3 class="about-sub">${t(a.timelineLabel)}</h3>
-    <ol class="timeline">${a.timeline
-      .map((x) => `<li><span class="when">${t(x.when)}</span><span>${t(x.text)}</span></li>`)
-      .join("")}</ol>
-    <h3 class="about-sub">${t(a.ideasLabel)}</h3>
-    <ul class="about-cells cols-3 ideas">${cells(a.ideas)}</ul>
-    <h3 class="about-sub">${t(a.pressLabel)}</h3>
-    <ul class="press">${a.press
-      .map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener">${t(x.title)} ↗</a></li>`)
-      .join("")}</ul>`;
+    <p class="about-lead">${tr(a.lead)}</p>
+    <div class="about-body">${paragraphs(a.paragraphs)}</div>
+    <h3 class="about-sub">${tr(a.principlesLabel)}</h3>
+    <ul class="about-cells cols-3">${cellList(a.principles)}</ul>`;
+}
+
+// 새 구성원은 data/portfolio.json 의 people 배열에 추가하면 자동으로 표시됩니다.
+function renderPeople() {
+  document.getElementById("peopleRoot").innerHTML = portfolioData.people
+    .map((m) => `
+    <article class="person" id="${m.id}">
+      <h3 class="person-name">${tr(m.name)}<span>${tr(m.role)}</span></h3>
+      <p class="about-lead">${tr(m.lead)}</p>
+      <div class="about-body">${paragraphs(m.paragraphs)}</div>
+      ${m.timeline ? `<h4 class="about-sub">${tr(m.timelineLabel)}</h4>
+      <ol class="timeline">${m.timeline
+        .map((x) => `<li><span class="when">${tr(x.when)}</span><span>${tr(x.text)}</span></li>`)
+        .join("")}</ol>` : ""}
+      ${m.ideas ? `<h4 class="about-sub">${tr(m.ideasLabel)}</h4>
+      <ul class="about-cells cols-3 ideas">${cellList(m.ideas)}</ul>` : ""}
+      ${m.press ? `<h4 class="about-sub">${tr(m.pressLabel)}</h4>
+      <ul class="press">${m.press
+        .map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener">${tr(x.title)} ↗</a></li>`)
+        .join("")}</ul>` : ""}
+    </article>`)
+    .join("");
 }
 
 function renderFilters() {
