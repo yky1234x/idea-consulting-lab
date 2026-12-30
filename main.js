@@ -32,7 +32,7 @@ const UI_TEXT = {
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=13");
+    const res = await fetch("./data/portfolio.json?v=14");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
