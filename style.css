@@ -131,7 +131,7 @@ body {
       rgba(15, 13, 11, 0.94) 88%,
       #0f0d0b 100%
     ),
-    url("./assets/hero.jpg");
+    url("img/01.webp");
   background-size: cover;
   background-position: center 35%;
   background-repeat: no-repeat;
@@ -228,6 +228,7 @@ body {
 
 #about,
 #archive,
+#notes,
 #people {
   scroll-margin-top: 48px;
 }
@@ -626,4 +627,142 @@ body {
   .search-input {
     width: 100%;
   }
+}
+
+.card,
+.modal-body,
+.hero {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.card-thumb {
+  -webkit-user-drag: none;
+}
+
+.notes-intro {
+  color: #b7ad9b;
+  margin-bottom: 24px;
+}
+
+.notes {
+  list-style: none;
+}
+
+.notes li {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.note-kind {
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.notes h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.notes p {
+  font-size: 15px;
+  color: #b7ad9b;
+}
+
+.notes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #4a4032;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.notes a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .notes li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .notes a {
+    justify-self: start;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.request-box {
+  max-width: 720px;
+}
+
+.request-box label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.request-box textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.request-box textarea::placeholder {
+  color: var(--muted);
+}
+
+.request-box textarea:focus-visible,
+.request-box button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.request-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.request-foot small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.request-foot button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0f0d0b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.request-msg {
+  min-height: 1.6em;
+  margin-top: 10px;
 }

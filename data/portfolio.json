@@ -29,7 +29,7 @@
       ],
       "type": "external",
       "url": "https://www.youtube.com/@TV-iu6kv",
-      "image": "./assets/thumb_idea365_bulb.jpg",
+      "image": "img/02.webp",
       "tagsEn": [
         "Idea365",
         "Daily Tools",
@@ -41,27 +41,23 @@
       "id": "garak-fruit-3d",
       "visible": true,
       "category": "market",
-      "categoryLabelKo": "3D 마켓",
-      "categoryLabelEn": "3D Market",
-      "status": "LIVE · DAILY SYNC",
+      "status": "LIVE",
       "titleKo": "가락시장 유박사 3D 과일몰",
       "titleEn": "Garak Market Yoobaksa 3D Fruit Mall",
-      "summaryKo": "매일 아침 가락시장 경매 데이터와 당도 실측(Brix)을 연동해 운영하는 3D 인터랙티브 과일·농산물 마켓. 겨울 야간 조명·자동 재고 동기화 탑재.",
-      "summaryEn": "3D interactive fruit & produce market synced daily with Garak Market auction data and measured Brix sweetness.",
+      "summaryKo": "그날의 과일을 산지와 당도까지 보고 고르는 3D 과일·농산물 마켓.",
+      "summaryEn": "A 3D fruit and produce market where you can check origin and sweetness before choosing.",
       "tags": [
-        "Three.js",
         "3D 커머스",
         "당도실측",
-        "일일자동안정화"
+        "과일"
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-live-market/",
-      "image": "./assets/thumb_fruit_3d.jpg",
+      "image": "img/03.webp",
       "tagsEn": [
-        "Three.js",
         "3D Commerce",
         "Brix Tested",
-        "Daily Auto-Check"
+        "Fruit"
       ],
       "repo": "garak-live-market",
       "updated": "2026-12-30"
@@ -70,93 +66,101 @@
       "id": "garak-multi-mall",
       "visible": true,
       "category": "market",
-      "categoryLabelKo": "3D 마켓",
-      "categoryLabelEn": "3D Market",
       "status": "LIVE",
       "titleKo": "가락몰 수산·축산 3D 통합몰",
       "titleEn": "Garak Mall Seafood & Meat 3D Hub",
-      "summaryKo": "실제 입점 상점 상호명 기반 3D 부티크 마켓. 배달(올피스 퀵)·점포 픽업·3층 차림식당 3가지 수령 방식과 AI 음성 안내 지원.",
-      "summaryEn": "3D boutique mall built around real Garak Mall merchants with Allpis quick delivery, pickup, and 3F dining options.",
+      "summaryKo": "가락몰 수산·축산 상점을 3D로 둘러보고 배달, 픽업, 식당 이용까지 고를 수 있는 통합몰.",
+      "summaryEn": "Browse Garak Mall seafood and meat shops in 3D, then choose delivery, pickup, or dining in.",
       "tags": [
-        "Three.js",
+        "3D 커머스",
         "가락몰",
-        "수산·축산",
-        "올피스배송"
+        "수산·축산"
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/",
-      "image": "./assets/thumb_multi_mall.jpg",
+      "image": "img/04.webp",
       "tagsEn": [
-        "Three.js",
+        "3D Commerce",
         "Garak Mall",
-        "Seafood & Meat",
-        "Allpis Delivery"
+        "Seafood & Meat"
       ],
       "repo": "garak-market-malls-live",
       "updated": "2026-12-25"
     },
     {
+      "id": "yeoksa-nadeuri",
+      "visible": true,
+      "category": "content",
+      "status": "협업 · 준비 중",
+      "statusEn": "COLLABORATION · UPCOMING",
+      "titleKo": "류승완 박사 역사나들이",
+      "titleEn": "History Walks with Dr. Ryu Seung-wan",
+      "summaryKo": "류승완 박사의 해설로 대학로와 명륜동 골목을 걷는 독립 역사 탐방. 류승완 박사와 유박사가 함께 만듭니다.",
+      "summaryEn": "Independent history walks through Daehangno and Myeongnyun-dong, guided by Dr. Ryu Seung-wan and created together with Yoobaksa.",
+      "tags": [
+        "역사탐방",
+        "협업",
+        "서울"
+      ],
+      "tagsEn": [
+        "History Walk",
+        "Collaboration",
+        "Seoul"
+      ],
+      "type": "external",
+      "url": "https://yky1234x.github.io/yeoksa-nadeuri/",
+      "image": "img/05.webp",
+      "repo": "yeoksa-nadeuri",
+      "updated": "2026-12-30"
+    },
+    {
       "id": "ai-hq-5agents",
       "visible": true,
       "category": "ai",
-      "categoryLabelKo": "AI 자동화",
-      "categoryLabelEn": "AI Automation",
-      "status": "SYSTEM · ACTIVE",
-      "titleKo": "멋쟁이들 AI 5인 자율 본부 & 텔레그램 브릿지",
-      "titleEn": "5-Agent Autonomous AI HQ & Telegram Bridge",
-      "summaryKo": "안전무(PM)·2팀장(개발)·3팀장(모바일 QA)·4팀장(법무·SEO)·5팀장(미디어) 5인 에이전트 협업 체계와 스마트폰 텔레그램 원격 지휘 시스템.",
-      "summaryEn": "Five specialized AI agents coordinated with a local Telegram bridge for remote mobile command and automated QA.",
+      "status": "운영 중",
+      "titleKo": "AI 협업 작업실",
+      "titleEn": "AI Studio",
+      "summaryKo": "기획부터 제작, 점검까지 AI와 함께 일하는 연구소의 작업 방식.",
+      "summaryEn": "How the lab works with AI, from planning to production and review.",
       "tags": [
-        "Antigravity",
-        "Telegram Bot",
-        "멀티에이전트",
-        "원격지휘"
+        "AI 협업",
+        "업무 자동화"
       ],
       "type": "note",
-      "detailKo": "유박사 컴 메인 본부에서 Antigravity·Claude Code·Codex를 통합 운영하는 실전 AI 조직 체계입니다.\n\n• 안전무(총괄 PM): 요구사항 분배, 팀장 상호 검수 조율, 최종 보고\n• 2팀장(코딩·백엔드): 코드 구현, DB/결제/자동화, 문법·E2E 검증\n• 3팀장(디자인·모바일 QA): PC·모바일 레이아웃, 줄바꿈·겹침·이미지 잘림 사전 검수\n• 4팀장(리서치·법무·마케팅): SEO·AEO·GEO 최적화 및 표시광고법·저작권 0위반 검증\n• 5팀장(미디어 제작): 쇼츠 영상·AI 음성·BGM 에셋 제작\n\n외출 중에도 스마트폰 텔레그램(@yubaksa_agy_2026_bot)으로 작업을 지시하고 결과를 실시간 보고받습니다.",
-      "image": "./assets/thumb_ai_hq.jpg",
+      "detailKo": "사람이 방향을 정하고 AI가 실행을 돕습니다. 결과물은 사람이 확인한 뒤 내보냅니다.\n\n자세한 구성은 협업 상담에서 안내합니다.",
+      "image": "img/06.webp",
       "tagsEn": [
-        "Antigravity",
-        "Telegram Bot",
-        "Multi-Agent",
-        "Remote Command"
+        "AI Collaboration",
+        "Automation"
       ],
-      "detailEn": "This is the working AI organization at Yoobaksa's main HQ, where Antigravity, Claude Code, and Codex are run together.\n\n• Director Ahn (lead PM): assigns requirements, coordinates cross-review between team leads, and delivers the final report\n• Team Lead 2 (coding & backend): code, DB, payments, automation, plus syntax and E2E checks\n• Team Lead 3 (design & mobile QA): pre-checks PC and mobile layouts for line breaks, overlaps, and cropped images\n• Team Lead 4 (research, legal & marketing): SEO, AEO, and GEO optimization, plus advertising-law and copyright checks\n• Team Lead 5 (media production): Shorts videos, AI voice, and BGM assets\n\nEven away from the office, work is assigned from a phone via Telegram and results are reported back in real time."
+      "detailEn": "People set the direction and AI helps carry it out. A person reviews every result before release.\n\nDetails are shared in consultation.",
+      "statusEn": "ACTIVE"
     },
     {
       "id": "cloud-pipeline",
       "visible": true,
       "category": "ai",
-      "categoryLabelKo": "AI 자동화",
-      "categoryLabelEn": "AI Automation",
-      "status": "AUTO · 24/7",
-      "titleKo": "클라우드 품절·재고·배포 자동화 파이프라인",
-      "titleEn": "Cloud Stock, Margin & Deploy Pipeline",
-      "summaryKo": "GitHub Actions + 외부 스케줄러(cron-job.org) + Supabase DB로 PC가 꺼져 있어도 2시간마다 재고·품절을 점검하고 텔레그램으로 보고.",
-      "summaryEn": "24/7 automated inventory check and deployment pipeline powered by GitHub Actions, cron-job.org, and Supabase.",
+      "status": "운영 중",
+      "titleKo": "매장 운영 자동화",
+      "titleEn": "Store Operations Automation",
+      "summaryKo": "상품과 품절 상태를 자동으로 점검해 온라인 매장을 최신으로 유지합니다.",
+      "summaryEn": "Automatic product and stock checks keep the online stores up to date.",
       "tags": [
-        "GitHub Actions",
-        "Supabase",
-        "cron-job.org",
-        "무인운영"
+        "운영 자동화"
       ],
       "type": "note",
-      "detailKo": "경매일(월~금) 기준 08:30 / 12:40 / 16:00 자동 점검과 2시간 주기 클라우드 품절·재고 체크가 결합된 무인 운영 파이프라인입니다.\n\n• 경매 휴무일(토·일 및 지정 휴무일) 자동 인지\n• 도매가·마진 데이터는 비공개 저장소에만 격리, 공개 사이트에는 소비자 정찰가만 안전 배포\n• 변동 사항(신규 입고·품절·옵션가 변동)만 추려 텔레그램으로 즉시 요약 보고",
-      "image": "./assets/thumb_cloud_pipeline.jpg",
+      "detailKo": "온라인 매장을 적은 손으로 꾸준히 운영하기 위해 만든 자동 점검 체계입니다.\n\n자세한 구성은 협업 상담에서 안내합니다.",
+      "image": "img/07.webp",
       "tagsEn": [
-        "GitHub Actions",
-        "Supabase",
-        "cron-job.org",
-        "Unattended Ops"
+        "Automation"
       ],
-      "detailEn": "An unattended pipeline that combines automatic checks at 08:30, 12:40, and 16:00 on auction days (Mon–Fri) with a cloud stock check every 2 hours.\n\n• Automatically recognizes auction holidays (weekends and designated days off)\n• Wholesale and margin data stay in a private repository; only consumer list prices are deployed to the public site\n• Only changes (new arrivals, sold-out items, option price changes) are summarized and reported instantly via Telegram"
+      "detailEn": "An automatic checking system built to run online stores steadily with few hands.\n\nDetails are shared in consultation.",
+      "statusEn": "ACTIVE"
     },
     {
       "id": "garak-apply",
       "visible": true,
       "category": "docs",
-      "categoryLabelKo": "자료실",
-      "categoryLabelEn": "Archive",
       "status": "TOOL · ONBOARDING",
       "titleKo": "가락몰 상점 무인 입점 신청서",
       "titleEn": "Garak Mall Merchant Self-Onboarding",
@@ -169,7 +173,7 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/apply.html",
-      "image": "./assets/thumb_apply.jpg",
+      "image": "img/08.webp",
       "tagsEn": [
         "Onboarding",
         "For Merchants",
@@ -181,8 +185,6 @@
       "id": "garak-b2b",
       "visible": true,
       "category": "docs",
-      "categoryLabelKo": "자료실",
-      "categoryLabelEn": "Archive",
       "status": "DOC · B2B",
       "titleKo": "가락몰 B2B · 단체 · 업소용 제안서",
       "titleEn": "Garak Mall B2B & Wholesale Proposal",
@@ -195,7 +197,7 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/b2b.html",
-      "image": "./assets/thumb_b2b.jpg",
+      "image": "img/09.webp",
       "tagsEn": [
         "B2B Proposal",
         "Group Orders",
@@ -207,8 +209,6 @@
       "id": "garak-guides",
       "visible": true,
       "category": "docs",
-      "categoryLabelKo": "자료실",
-      "categoryLabelEn": "Archive",
       "status": "GUIDE · 3-IN-1",
       "titleKo": "가락몰 이용 · 올피스 배달 · 3층 차림식당 가이드",
       "titleEn": "Garak Mall 3-in-1 Visitor & Delivery Guide",
@@ -216,16 +216,16 @@
       "summaryEn": "Comprehensive guide covering 1F shopping, Allpis motorcycle delivery rates, and 3F dining halls.",
       "tags": [
         "이용가이드",
-        "올피스단가",
-        "AEO·GEO"
+        "배달",
+        "식당"
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/guides.html",
-      "image": "./assets/thumb_guides.jpg",
+      "image": "img/10.webp",
       "tagsEn": [
         "Visitor Guide",
-        "Allpis Rates",
-        "AEO·GEO"
+        "Delivery",
+        "Dining"
       ],
       "updated": "2026-12-22"
     },
@@ -233,8 +233,6 @@
       "id": "garak-partners",
       "visible": true,
       "category": "docs",
-      "categoryLabelKo": "자료실",
-      "categoryLabelEn": "Archive",
       "status": "DOC · PARTNERS",
       "titleKo": "가락몰 파트너스 · 제휴 안내",
       "titleEn": "Garak Mall Partners & Collaboration",
@@ -247,7 +245,7 @@
       ],
       "type": "external",
       "url": "https://yky1234x.github.io/garak-market-malls-live/partners.html",
-      "image": "./assets/thumb_partners.jpg",
+      "image": "img/11.webp",
       "tagsEn": [
         "Partners",
         "Partnership",
@@ -259,24 +257,20 @@
       "id": "yt-garakmall3d",
       "visible": true,
       "category": "content",
-      "categoryLabelKo": "콘텐츠",
-      "categoryLabelEn": "Content",
       "status": "YOUTUBE · SHORTS",
       "titleKo": "가락몰 3D 통합몰 유튜브 (@garakmall3d)",
       "titleEn": "Garak Mall 3D YouTube (@garakmall3d)",
-      "summaryKo": "온달수산·올레마당 등 가락몰 입점 상점의 제철 해산물·한우 쇼츠와 QR 바로가기 연동 영상 채널.",
-      "summaryEn": "YouTube Shorts channel featuring Garak Mall seafood & meat shops with direct QR store links.",
+      "summaryKo": "가락몰 상점의 제철 해산물과 한우를 소개하는 쇼츠 채널.",
+      "summaryEn": "A Shorts channel introducing seasonal seafood and beef from Garak Mall shops.",
       "tags": [
         "유튜브쇼츠",
-        "QR연동",
         "가락몰"
       ],
       "type": "external",
       "url": "https://www.youtube.com/@garakmall3d",
-      "image": "./assets/thumb_yt_seafood.jpg",
+      "image": "img/12.webp",
       "tagsEn": [
         "YouTube Shorts",
-        "QR Links",
         "Garak Mall"
       ]
     },
@@ -284,8 +278,6 @@
       "id": "yt-yubaksamarket",
       "visible": true,
       "category": "content",
-      "categoryLabelKo": "콘텐츠",
-      "categoryLabelEn": "Content",
       "status": "YOUTUBE · SHORTS",
       "titleKo": "가락시장 유박사 마켓 유튜브 (@yubaksamarket)",
       "titleEn": "Yoobaksa Fruit Market YouTube (@yubaksamarket)",
@@ -298,7 +290,7 @@
       ],
       "type": "external",
       "url": "https://www.youtube.com/@yubaksamarket",
-      "image": "./assets/thumb_yt_fruit.jpg",
+      "image": "img/13.webp",
       "tagsEn": [
         "YouTube Shorts",
         "Brix Tested",
@@ -309,54 +301,22 @@
       "id": "naver-blog",
       "visible": true,
       "category": "content",
-      "categoryLabelKo": "콘텐츠",
-      "categoryLabelEn": "Content",
-      "status": "BLOG · SEO·AEO·GEO",
+      "status": "BLOG",
       "titleKo": "유박사 공식 네이버 블로그 (idealab77)",
       "titleEn": "Yoobaksa Official Naver Blog",
-      "summaryKo": "플랫폼 규약 100% 준수 + SEO·AEO·GEO 3중 최적화로 발행하는 가락시장 실전 시세·제철 가이드·AI 구축 기록.",
-      "summaryEn": "Official Naver Blog publishing SEO/AEO/GEO-optimized Garak Market guides and AI build logs.",
+      "summaryKo": "가락시장 제철 이야기와 연구소의 기록을 전하는 블로그.",
+      "summaryEn": "Seasonal stories from Garak Market and notes from the lab.",
       "tags": [
         "네이버블로그",
-        "SEO",
-        "AEO",
-        "GEO"
+        "제철 이야기"
       ],
       "type": "external",
       "url": "https://blog.naver.com/idealab77",
-      "image": "./assets/thumb_blog.jpg",
+      "image": "img/14.webp",
       "tagsEn": [
         "Naver Blog",
-        "SEO",
-        "AEO",
-        "GEO"
+        "Seasonal Notes"
       ]
-    },
-    {
-      "id": "project-checklist-doc",
-      "visible": true,
-      "category": "docs",
-      "categoryLabelKo": "자료실",
-      "categoryLabelEn": "Archive",
-      "status": "ARCHIVE · REPORT",
-      "titleKo": "2026 가락시장 두 프로젝트 종합 진단 · 체크리스트",
-      "titleEn": "2026 Dual-Project Diagnostic & Checklist",
-      "summaryKo": "과일몰·수산축산몰의 완성도, 클라우드 자동화, PG 결제, 콘텐츠 발행 기준을 한눈에 정리한 본부 마스터 체크리스트.",
-      "summaryEn": "Master HQ diagnostic checklist covering 3D malls, cloud automation, payments, and content compliance.",
-      "tags": [
-        "종합보고서",
-        "체크리스트",
-        "아카이브"
-      ],
-      "type": "note",
-      "detailKo": "아이디어컨설팅연구소가 운영하는 두 3D 커머스 프로젝트의 핵심 운영 기준입니다.\n\n1. 과일몰(garak-live-market)과 수산·축산몰(garak-multi-mall) 완전 분리 운영\n2. 플랫폼 규약 100% 준수 (유튜브 공식 API v3 / 네이버 블로그 95% AI 작성 + 5% 직접 발행)\n3. 모든 콘텐츠 SEO · AEO · GEO 3중 반영\n4. Supabase 클라우드 DB + GitHub Actions + cron-job.org 무인 안정화 체계 구축 완료",
-      "image": "./assets/thumb_archive.jpg",
-      "tagsEn": [
-        "Full Report",
-        "Checklist",
-        "Archive"
-      ],
-      "detailEn": "Core operating standards for the two 3D commerce projects run by Idea Consulting Lab.\n\n1. The fruit mall (garak-live-market) and the seafood & meat mall (garak-multi-mall) are operated completely separately\n2. 100% compliance with platform rules (official YouTube API v3 / Naver Blog: 95% AI-written + 5% manual publishing)\n3. SEO, AEO, and GEO applied to all content\n4. Unattended operation built on Supabase cloud DB + GitHub Actions + cron-job.org"
     }
   ],
   "about": {
@@ -517,6 +477,16 @@
         },
         {
           "when": {
+            "ko": "2019년경",
+            "en": "c. 2019"
+          },
+          "text": {
+            "ko": "유튜브 아컨TV에서 매일 한 편씩 '아이디어365' 연재",
+            "en": "Ran the daily series \"Idea 365\" on the YouTube channel Akon TV"
+          }
+        },
+        {
+          "when": {
             "ko": "2025~",
             "en": "2025–"
           },
@@ -583,8 +553,8 @@
         }
       ],
       "pressLabel": {
-        "ko": "언론 기록",
-        "en": "Press"
+        "ko": "언론과 영상 기록",
+        "en": "Press and video"
       },
       "press": [
         {
@@ -600,8 +570,187 @@
             "en": "Newswire · Interview with Korea's first idea consultant (Mar 2006, Korean)"
           },
           "url": "https://www.newswire.co.kr/newsRead.php?no=132823"
+        },
+        {
+          "title": {
+            "ko": "유튜브 아컨TV · 아이디어365",
+            "en": "YouTube Akon TV · Idea 365 (Korean)"
+          },
+          "url": "https://www.youtube.com/@TV-iu6kv"
         }
       ]
     }
-  ]
+  ],
+  "hub": "https://claude.ai/artifact/47twx1DBkiDm7jMeJaFiKG",
+  "notes": [
+    {
+      "ref": "r5d81c3fa",
+      "kind": {
+        "ko": "구상",
+        "en": "Idea"
+      },
+      "title": {
+        "ko": "유박사 10초딜",
+        "en": "Yoobaksa 10-Second Deal"
+      },
+      "summary": {
+        "ko": "좋은 상품을 짧은 시간에 고르도록 돕는 핫딜 서비스 구상.",
+        "en": "A hot-deal service that helps people pick good products quickly."
+      }
+    },
+    {
+      "ref": "rf06d51a4",
+      "kind": {
+        "ko": "도구",
+        "en": "Tool"
+      },
+      "title": {
+        "ko": "아이디어공장",
+        "en": "Idea Factory"
+      },
+      "summary": {
+        "ko": "생각을 모으고 다듬는 작업 도구.",
+        "en": "A tool for collecting and refining ideas."
+      }
+    },
+    {
+      "ref": "ra6767ada",
+      "kind": {
+        "ko": "도구",
+        "en": "Tool"
+      },
+      "title": {
+        "ko": "쇼츠 제작 도구",
+        "en": "Shorts Maker"
+      },
+      "summary": {
+        "ko": "짧은 홍보 영상 제작을 돕는 도구.",
+        "en": "A tool that helps make short promotional videos."
+      }
+    },
+    {
+      "ref": "r2769631e",
+      "kind": {
+        "ko": "도구",
+        "en": "Tool"
+      },
+      "title": {
+        "ko": "음성 안내 도구",
+        "en": "Voice Guide"
+      },
+      "summary": {
+        "ko": "궁금한 것을 목소리로 안내하는 도구.",
+        "en": "A tool that answers questions by voice."
+      }
+    },
+    {
+      "ref": "r2f235932",
+      "kind": {
+        "ko": "구상",
+        "en": "Idea"
+      },
+      "title": {
+        "ko": "건축과 AI",
+        "en": "Architecture and AI"
+      },
+      "summary": {
+        "ko": "건축 일에 AI를 활용하는 방법 연구.",
+        "en": "Exploring how AI can support architectural work."
+      }
+    },
+    {
+      "ref": "r602deff9",
+      "kind": {
+        "ko": "구상",
+        "en": "Idea"
+      },
+      "title": {
+        "ko": "나눔 자료실",
+        "en": "Shared Library"
+      },
+      "summary": {
+        "ko": "유용한 자료를 나누는 공간 구상.",
+        "en": "A place for sharing useful materials."
+      }
+    },
+    {
+      "ref": "r216848db",
+      "kind": {
+        "ko": "구상",
+        "en": "Idea"
+      },
+      "title": {
+        "ko": "이웃 장보기",
+        "en": "Neighborhood Shopping"
+      },
+      "summary": {
+        "ko": "이웃과 함께하는 장보기 서비스 구상.",
+        "en": "A shopping service for neighbors."
+      }
+    },
+    {
+      "ref": "r40e6702d",
+      "kind": {
+        "ko": "구상",
+        "en": "Idea"
+      },
+      "title": {
+        "ko": "여행자를 위한 과일",
+        "en": "Fruit for Travelers"
+      },
+      "summary": {
+        "ko": "여행 온 손님에게 제철 과일을 소개하는 구상.",
+        "en": "Introducing seasonal fruit to travelers."
+      }
+    },
+    {
+      "ref": "r374601e1",
+      "kind": {
+        "ko": "구상",
+        "en": "Idea"
+      },
+      "title": {
+        "ko": "색다른 탈것",
+        "en": "Unusual Rides"
+      },
+      "summary": {
+        "ko": "개성 있는 탈것을 소개하는 구상.",
+        "en": "Introducing vehicles with character."
+      }
+    },
+    {
+      "ref": "r9f600165",
+      "kind": {
+        "ko": "구상",
+        "en": "Idea"
+      },
+      "title": {
+        "ko": "반려동물 생활",
+        "en": "Life with Pets"
+      },
+      "summary": {
+        "ko": "반려동물과 함께 사는 공간 구상.",
+        "en": "Ideas for spaces shared with pets."
+      }
+    },
+    {
+      "ref": "r9e10a999",
+      "kind": {
+        "ko": "구상",
+        "en": "Idea"
+      },
+      "title": {
+        "ko": "AI 영상 채널",
+        "en": "AI Video Channel"
+      },
+      "summary": {
+        "ko": "AI로 만드는 영상 채널 구상.",
+        "en": "A video channel made with AI."
+      }
+    }
+  ],
+  "request": {
+    "formUrl": "",
+    "entry": ""
+  }
 }

@@ -32,7 +32,7 @@ const UI_TEXT = {
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=14");
+    const res = await fetch("./data/portfolio.json?v=15");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
@@ -83,6 +83,8 @@ function renderAll() {
     "aria-label", currentLang === "ko" ? "닫기" : "Close");
   document.getElementById("aboutLabel").textContent = t.aboutLabel;
   renderAbout();
+  renderRequest();
+  renderNotes();
   renderPeople();
   document.getElementById("archiveLabel").textContent = t.archiveLabel;
   document.getElementById("searchInput").placeholder = t.searchPlaceholder;
@@ -107,7 +109,57 @@ function renderAbout() {
     <ul class="about-cells cols-3">${cellList(a.principles)}</ul>`;
 }
 
-// 새 구성원은 data/portfolio.json 의 people 배열에 추가하면 자동으로 표시됩니다.
+// 아이디어 요청란. 접수처(구글 설문) 주소가 없으면 공개 사이트에는 나타나지 않습니다.
+function renderRequest() {
+  const { formUrl, entry } = portfolioData.request || {};
+  const ready = /^https:\/\/docs\.google\.com\/forms\//.test(formUrl || "") && /^entry\.\d+$/.test(entry || "");
+  const show = ready || Boolean(window.LAB_TRIAL);
+  document.getElementById("request").hidden = !show;
+  document.getElementById("heroRequest").hidden = !show;
+  if (!show) return;
+  const ko = currentLang === "ko";
+  const draft = document.getElementById("requestText")?.value || "";
+  document.getElementById("requestRoot").innerHTML = `
+    <p class="about-lead">${ko ? "이것도 만들어 주세요" : "Please build this too"}</p>
+    <p class="notes-intro">${ko ? "생활에서 불편했던 일이나 있었으면 하는 도구를 적어 주세요. 적은 내용은 다른 방문자에게 보이지 않고 연구소에만 전달됩니다." : "Tell us about an everyday annoyance or a tool you wish existed. Only the lab sees it, not other visitors."}</p>
+    <div class="request-box">
+      <label for="requestText">${ko ? "만들어 줬으면 하는 것" : "Your idea"}</label>
+      <textarea id="requestText" rows="4" maxlength="500" placeholder="${ko ? "예: 냉장고에 남은 재료로 저녁 메뉴를 골라 주는 도구" : "e.g. A tool that picks dinner from what is left in the fridge"}"></textarea>
+      <div class="request-foot">
+        <small>${ko ? "이름과 전화번호는 적지 마세요. 500자까지" : "Please leave out names and phone numbers. Up to 500 characters"}</small>
+        <button id="requestSend" type="button">${ko ? "요청 보내기" : "Send request"} ↗</button>
+      </div>
+      <p id="requestMsg" class="request-msg" role="status"></p>
+    </div>`;
+  const box = document.getElementById("requestText");
+  box.value = draft;
+  document.getElementById("requestSend").addEventListener("click", () => {
+    const text = box.value.trim();
+    const msg = document.getElementById("requestMsg");
+    if (text.length < 5) {
+      msg.textContent = ko ? "만들어 줬으면 하는 것을 조금 더 적어 주세요." : "Please write a little more.";
+      box.focus();
+      return;
+    }
+    if (!ready) {
+      msg.textContent = ko ? "시험본이라 아직 보내지지 않습니다. 접수처를 연결하면 이 버튼으로 전달됩니다." : "This is a trial, so nothing was sent yet.";
+      return;
+    }
+    window.open(`${formUrl.split("?")[0]}?usp=pp_url&${entry}=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    msg.textContent = ko ? "새 창에서 '제출'을 누르면 전달됩니다." : "Press Submit in the new window to send it.";
+  });
+}
+
+function renderNotes() {
+  const ko = currentLang === "ko";
+  document.getElementById("notesRoot").innerHTML = `
+    <p class="about-lead">${ko ? "연구 중인 것들" : "What we are exploring"}</p>
+    <p class="notes-intro">${ko ? "개요만 공개합니다. 자세한 내용은 연구소 관계자만 로그인해서 볼 수 있습니다." : "Only outlines are public. Details open for lab members after signing in."}</p>
+    <ul class="notes">${portfolioData.notes
+      .map((n) => `<li><span class="note-kind">${tr(n.kind)}</span><div><h3>${tr(n.title)}</h3><p>${tr(n.summary)}</p></div><a href="${portfolioData.hub}#${n.ref}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${tr(n.title)} ${ko ? "자세한 내용, 관계자 전용" : "details, members only"}">${ko ? "관계자 전용" : "Members only"} ↗</a></li>`)
+      .join("")}</ul>`;
+}
+
 function renderPeople() {
   document.getElementById("peopleRoot").innerHTML = portfolioData.people
     .map((m) => `
@@ -174,7 +226,6 @@ function updatedHtml(item) {
   return `<p class="card-updated">${label} <time datetime="${item.updated}">${item.updated.replaceAll("-", ".")}</time></p>`;
 }
 
-// 깃허브 공개 기록에서 날짜를 새로 읽습니다. 실패하면 저장된 날짜를 그대로 씁니다.
 async function refreshDates() {
   try {
     const res = await fetch("https://api.github.com/users/yky1234x/repos?per_page=100&sort=pushed");
@@ -195,9 +246,17 @@ async function refreshDates() {
   }
 }
 
+// 가장 최근에 작업한 카드가 맨 위로 옵니다. 날짜가 없는 카드는 원래 순서대로 뒤에 둡니다.
+const lastDay = (item) => [item.updated || "", item.worked || ""].sort().pop();
+const byRecent = (list) =>
+  list
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => lastDay(b.item).localeCompare(lastDay(a.item)) || a.index - b.index)
+    .map((x) => x.item);
+
 function renderCards() {
   const grid = document.getElementById("cardGrid");
-  const visibleItems = portfolioData.items.filter((item) => {
+  const visibleItems = byRecent(portfolioData.items).filter((item) => {
     if (item.visible === false) return false;
     if (currentFilter !== "all" && item.category !== currentFilter) return false;
     if (searchQuery) {
@@ -240,7 +299,7 @@ function renderCards() {
       .map((tag) => `<span class="tag">#${tag}</span>`)
       .join("");
 
-    const thumbSrc = item.image || "./assets/thumb_archive.jpg";
+    const thumbSrc = item.image || "img/14.webp";
     el.innerHTML = `
       <div class="card-thumb-wrap">
         <img class="card-thumb" src="${thumbSrc}" alt="${title}" loading="lazy" />
@@ -248,7 +307,7 @@ function renderCards() {
       <div class="card-content">
         <div>
           <div class="card-top">
-            <span class="card-status">${item.status}</span>
+            <span class="card-status">${(currentLang === "en" && item.statusEn) || item.status}</span>
             <span class="card-arrow">${isExt ? "↗" : "→"}</span>
           </div>
           <h3 class="card-title">${title}</h3>
@@ -263,7 +322,7 @@ function renderCards() {
 }
 
 function openModal(item) {
-  document.getElementById("modalStatus").textContent = item.status;
+  document.getElementById("modalStatus").textContent = (currentLang === "en" && item.statusEn) || item.status;
   document.getElementById("modalTitle").textContent =
     currentLang === "ko" ? item.titleKo : item.titleEn;
   document.getElementById("modalBody").textContent =
