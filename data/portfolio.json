@@ -12,6 +12,32 @@
   },
   "items": [
     {
+      "id": "idea365",
+      "visible": true,
+      "category": "content",
+      "categoryLabelKo": "콘텐츠",
+      "categoryLabelEn": "Content",
+      "status": "PREPARING",
+      "titleKo": "아이디어365 (아컨TV)",
+      "titleEn": "Idea 365 (Akon TV)",
+      "summaryKo": "생활에 필요한 아이디어를 작은 프로그램으로 만들어 나누는 연재입니다. 139Day 퇴근 계산기를 준비하고 있습니다. 만들어 줬으면 하는 아이디어를 받습니다.",
+      "summaryEn": "A series that turns everyday ideas into small web tools. Day 139, a clock-out calculator, is in preparation. Idea requests are welcome.",
+      "tags": [
+        "아이디어365",
+        "생활 도구",
+        "쇼츠"
+      ],
+      "type": "external",
+      "url": "https://www.youtube.com/@TV-iu6kv",
+      "image": "./assets/thumb_idea365.jpg",
+      "tagsEn": [
+        "Idea365",
+        "Daily Tools",
+        "Shorts"
+      ],
+      "updated": "2026-12-30"
+    },
+    {
       "id": "garak-fruit-3d",
       "visible": true,
       "category": "market",
