@@ -36,7 +36,9 @@
         "3D Commerce",
         "Brix Tested",
         "Daily Auto-Check"
-      ]
+      ],
+      "repo": "garak-live-market",
+      "updated": "2026-12-30"
     },
     {
       "id": "garak-multi-mall",
@@ -63,7 +65,9 @@
         "Garak Mall",
         "Seafood & Meat",
         "Allpis Delivery"
-      ]
+      ],
+      "repo": "garak-market-malls-live",
+      "updated": "2026-12-25"
     },
     {
       "id": "ai-hq-5agents",
@@ -144,7 +148,8 @@
         "Onboarding",
         "For Merchants",
         "Archive"
-      ]
+      ],
+      "updated": "2026-12-23"
     },
     {
       "id": "garak-b2b",
@@ -169,7 +174,8 @@
         "B2B Proposal",
         "Group Orders",
         "Archive"
-      ]
+      ],
+      "updated": "2026-12-20"
     },
     {
       "id": "garak-guides",
@@ -194,7 +200,8 @@
         "Visitor Guide",
         "Allpis Rates",
         "AEO·GEO"
-      ]
+      ],
+      "updated": "2026-12-22"
     },
     {
       "id": "garak-partners",
@@ -219,7 +226,8 @@
         "Partners",
         "Partnership",
         "Archive"
-      ]
+      ],
+      "updated": "2026-12-19"
     },
     {
       "id": "yt-garakmall3d",

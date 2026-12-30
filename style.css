@@ -501,6 +501,13 @@ body {
   margin-bottom: 16px;
 }
 
+.card-updated {
+  font-size: 13px;
+  color: #d6cec0;
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
 .card-tags {
   display: flex;
   flex-wrap: wrap;

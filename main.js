@@ -32,10 +32,11 @@ const UI_TEXT = {
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=7");
+    const res = await fetch("./data/portfolio.json?v=8");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
+    refreshDates();
   } catch (err) {
     document.getElementById("cardGrid").innerHTML =
       `<p style="color:#9c937f;">데이터를 불러오지 못했습니다. 로컬 서버로 열어주세요.</p>`;
@@ -162,6 +163,38 @@ function renderFilters() {
   });
 }
 
+// 최근 업데이트 날짜: 30일이 지나면 표시하지 않습니다.
+const UPDATED_MAX_DAYS = 30;
+
+function updatedHtml(item) {
+  if (!item.updated) return "";
+  const days = (Date.now() - new Date(`${item.updated}T00:00:00+09:00`)) / 86400000;
+  if (days > UPDATED_MAX_DAYS) return "";
+  const label = currentLang === "ko" ? "최근 업데이트" : "Updated";
+  return `<p class="card-updated">${label} <time datetime="${item.updated}">${item.updated.replaceAll("-", ".")}</time></p>`;
+}
+
+// 깃허브 공개 기록에서 날짜를 새로 읽습니다. 실패하면 저장된 날짜를 그대로 씁니다.
+async function refreshDates() {
+  try {
+    const res = await fetch("https://api.github.com/users/yky1234x/repos?per_page=100&sort=pushed");
+    if (!res.ok) return;
+    const pushed = Object.fromEntries((await res.json()).map((r) => [r.name, r.pushed_at]));
+    let changed = false;
+    portfolioData.items.forEach((item) => {
+      if (!item.repo || !pushed[item.repo]) return;
+      const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date(pushed[item.repo]));
+      if (day > (item.updated || "")) {
+        item.updated = day;
+        changed = true;
+      }
+    });
+    if (changed) renderCards();
+  } catch (err) {
+    /* 저장된 날짜 유지 */
+  }
+}
+
 function renderCards() {
   const grid = document.getElementById("cardGrid");
   const visibleItems = portfolioData.items.filter((item) => {
@@ -220,6 +253,7 @@ function renderCards() {
           </div>
           <h3 class="card-title">${title}</h3>
           <p class="card-summary">${summary}</p>
+          ${updatedHtml(item)}
         </div>
         <div class="card-tags">${tagsHtml}</div>
       </div>
