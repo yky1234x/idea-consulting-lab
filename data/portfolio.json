@@ -17,7 +17,7 @@
       "category": "content",
       "categoryLabelKo": "콘텐츠",
       "categoryLabelEn": "Content",
-      "status": "PREPARING",
+      "status": "준비 중",
       "titleKo": "아이디어365 (아컨TV)",
       "titleEn": "Idea 365 (Akon TV)",
       "summaryKo": "생활에 필요한 아이디어를 작은 프로그램으로 만들어 나누는 연재입니다. 만들어 줬으면 하는 아이디어를 받습니다.",
@@ -35,13 +35,15 @@
         "Daily Tools",
         "Shorts"
       ],
-      "updated": "2026-12-30"
+      "updated": "2026-12-30",
+      "level": "project",
+      "statusEn": "Preparing"
     },
     {
       "id": "garak-fruit-3d",
       "visible": true,
       "category": "market",
-      "status": "LIVE",
+      "status": "운영 중",
       "titleKo": "가락시장 유박사 3D 과일몰",
       "titleEn": "Garak Market Yoobaksa 3D Fruit Mall",
       "summaryKo": "그날의 과일을 산지와 당도까지 보고 고르는 3D 과일·농산물 마켓.",
@@ -60,13 +62,15 @@
         "Fruit"
       ],
       "repo": "garak-live-market",
-      "updated": "2026-12-30"
+      "updated": "2026-12-30",
+      "level": "project",
+      "statusEn": "Live"
     },
     {
       "id": "garak-multi-mall",
       "visible": true,
       "category": "market",
-      "status": "LIVE",
+      "status": "운영 중",
       "titleKo": "가락몰 수산·축산 3D 통합몰",
       "titleEn": "Garak Mall Seafood & Meat 3D Hub",
       "summaryKo": "가락몰 수산·축산 상점을 3D로 둘러보고 배달, 픽업, 식당 이용까지 고를 수 있는 통합몰.",
@@ -85,14 +89,16 @@
         "Seafood & Meat"
       ],
       "repo": "garak-market-malls-live",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "level": "project",
+      "statusEn": "Live"
     },
     {
       "id": "yeoksa-nadeuri",
       "visible": true,
       "category": "content",
       "status": "협업 · 준비 중",
-      "statusEn": "COLLABORATION · UPCOMING",
+      "statusEn": "Collaboration · Preparing",
       "titleKo": "류승완 박사 역사나들이",
       "titleEn": "History Walks with Dr. Ryu Seung-wan",
       "summaryKo": "류승완 박사의 해설로 대학로와 명륜동 골목을 걷는 독립 역사 탐방. 류승완 박사와 유박사가 함께 만듭니다.",
@@ -111,15 +117,16 @@
       "url": "https://yky1234x.github.io/yeoksa-nadeuri/",
       "image": "img/05.webp",
       "repo": "yeoksa-nadeuri",
-      "updated": "2026-12-30"
+      "updated": "2026-12-30",
+      "level": "project"
     },
     {
       "id": "ai-hq-5agents",
       "visible": true,
       "category": "ai",
-      "status": "운영 중",
+      "status": "작업 방식",
       "titleKo": "AI 협업 작업실",
-      "titleEn": "AI Studio",
+      "titleEn": "AI collaboration studio",
       "summaryKo": "기획부터 제작, 점검까지 AI와 함께 일하는 연구소의 작업 방식.",
       "summaryEn": "How the lab works with AI, from planning to production and review.",
       "tags": [
@@ -134,15 +141,17 @@
         "Automation"
       ],
       "detailEn": "People set the direction and AI helps carry it out. A person reviews every result before release.\n\nDetails are shared in consultation.",
-      "statusEn": "ACTIVE"
+      "statusEn": "How we work",
+      "level": "program",
+      "project": "lab"
     },
     {
       "id": "cloud-pipeline",
       "visible": true,
       "category": "ai",
-      "status": "운영 중",
+      "status": "자동화",
       "titleKo": "매장 운영 자동화",
-      "titleEn": "Store Operations Automation",
+      "titleEn": "Store operations automation",
       "summaryKo": "상품과 품절 상태를 자동으로 점검해 온라인 매장을 최신으로 유지합니다.",
       "summaryEn": "Automatic product and stock checks keep the online stores up to date.",
       "tags": [
@@ -155,15 +164,17 @@
         "Automation"
       ],
       "detailEn": "An automatic checking system built to run online stores steadily with few hands.\n\nDetails are shared in consultation.",
-      "statusEn": "ACTIVE"
+      "statusEn": "Automation",
+      "level": "program",
+      "project": "lab"
     },
     {
       "id": "garak-apply",
       "visible": true,
       "category": "docs",
-      "status": "TOOL · ONBOARDING",
-      "titleKo": "가락몰 상점 무인 입점 신청서",
-      "titleEn": "Garak Mall Merchant Self-Onboarding",
+      "status": "신청",
+      "titleKo": "상점 입점 신청서",
+      "titleEn": "Merchant application",
       "summaryKo": "가락몰 수산·축산 상점주님이 스마트폰으로 3분 만에 점포 정보와 대표 메뉴를 등록할 수 있는 무인 입점 신청 페이지.",
       "summaryEn": "Mobile-first self-onboarding portal for Garak Mall seafood and meat merchants.",
       "tags": [
@@ -179,15 +190,18 @@
         "For Merchants",
         "Archive"
       ],
-      "updated": "2026-12-23"
+      "updated": "2026-12-23",
+      "level": "program",
+      "project": "garak-multi-mall",
+      "statusEn": "Apply"
     },
     {
       "id": "garak-b2b",
       "visible": true,
       "category": "docs",
-      "status": "DOC · B2B",
-      "titleKo": "가락몰 B2B · 단체 · 업소용 제안서",
-      "titleEn": "Garak Mall B2B & Wholesale Proposal",
+      "status": "제안서",
+      "titleKo": "단체 · 업소용 주문 제안서",
+      "titleEn": "Group and business orders",
       "summaryKo": "식당·기업 행사·단체 회식 고객을 위한 가락몰 수산·축산 대량 발주 및 맞춤 견적 안내 페이지.",
       "summaryEn": "Official B2B proposal and bulk ordering guide for restaurants and corporate events.",
       "tags": [
@@ -203,15 +217,18 @@
         "Group Orders",
         "Archive"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-20",
+      "level": "program",
+      "project": "garak-multi-mall",
+      "statusEn": "Proposal"
     },
     {
       "id": "garak-guides",
       "visible": true,
       "category": "docs",
-      "status": "GUIDE · 3-IN-1",
-      "titleKo": "가락몰 이용 · 올피스 배달 · 3층 차림식당 가이드",
-      "titleEn": "Garak Mall 3-in-1 Visitor & Delivery Guide",
+      "status": "안내",
+      "titleKo": "이용 · 배달 · 3층 식당 가이드",
+      "titleEn": "Visitor, delivery and dining guide",
       "summaryKo": "처음 방문하는 고객도 한눈에 이해하는 가락몰 1층 장보기, 송파·강남 올피스 퀵 단가표, 3층 초장집(차림식당) 이용 가이드.",
       "summaryEn": "Comprehensive guide covering 1F shopping, Allpis motorcycle delivery rates, and 3F dining halls.",
       "tags": [
@@ -227,15 +244,18 @@
         "Delivery",
         "Dining"
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "level": "program",
+      "project": "garak-multi-mall",
+      "statusEn": "Guide"
     },
     {
       "id": "garak-partners",
       "visible": true,
       "category": "docs",
-      "status": "DOC · PARTNERS",
-      "titleKo": "가락몰 파트너스 · 제휴 안내",
-      "titleEn": "Garak Mall Partners & Collaboration",
+      "status": "제휴",
+      "titleKo": "파트너스 제휴 안내",
+      "titleEn": "Partner program",
       "summaryKo": "콘텐츠 크리에이터·지역 커뮤니티·기업 복지몰과의 협업 및 파트너스 제휴 안내 페이지.",
       "summaryEn": "Partnership program overview for creators, local communities, and corporate partners.",
       "tags": [
@@ -251,15 +271,18 @@
         "Partnership",
         "Archive"
       ],
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "level": "program",
+      "project": "garak-multi-mall",
+      "statusEn": "Partners"
     },
     {
       "id": "yt-garakmall3d",
       "visible": true,
       "category": "content",
-      "status": "YOUTUBE · SHORTS",
-      "titleKo": "가락몰 3D 통합몰 유튜브 (@garakmall3d)",
-      "titleEn": "Garak Mall 3D YouTube (@garakmall3d)",
+      "status": "유튜브",
+      "titleKo": "가락몰 쇼츠 채널",
+      "titleEn": "Garak Mall Shorts channel",
       "summaryKo": "가락몰 상점의 제철 해산물과 한우를 소개하는 쇼츠 채널.",
       "summaryEn": "A Shorts channel introducing seasonal seafood and beef from Garak Mall shops.",
       "tags": [
@@ -272,15 +295,18 @@
       "tagsEn": [
         "YouTube Shorts",
         "Garak Mall"
-      ]
+      ],
+      "level": "program",
+      "project": "garak-multi-mall",
+      "statusEn": "YouTube"
     },
     {
       "id": "yt-yubaksamarket",
       "visible": true,
       "category": "content",
-      "status": "YOUTUBE · SHORTS",
-      "titleKo": "가락시장 유박사 마켓 유튜브 (@yubaksamarket)",
-      "titleEn": "Yoobaksa Fruit Market YouTube (@yubaksamarket)",
+      "status": "유튜브",
+      "titleKo": "유박사 마켓 쇼츠 채널",
+      "titleEn": "Yoobaksa Market Shorts channel",
       "summaryKo": "매일 아침 가락시장 제철 과일 당도 실측(Brix)과 선별 노하우를 짧고 명확하게 전달하는 공식 채널.",
       "summaryEn": "Official Shorts channel sharing daily Garak Market seasonal fruit Brix tests and selection tips.",
       "tags": [
@@ -295,15 +321,18 @@
         "YouTube Shorts",
         "Brix Tested",
         "Fruit Market"
-      ]
+      ],
+      "level": "program",
+      "project": "garak-fruit-3d",
+      "statusEn": "YouTube"
     },
     {
       "id": "naver-blog",
       "visible": true,
       "category": "content",
-      "status": "BLOG",
-      "titleKo": "유박사 공식 네이버 블로그 (idealab77)",
-      "titleEn": "Yoobaksa Official Naver Blog",
+      "status": "블로그",
+      "titleKo": "유박사 네이버 블로그",
+      "titleEn": "Yoobaksa Naver blog",
       "summaryKo": "가락시장 제철 이야기와 연구소의 기록을 전하는 블로그.",
       "summaryEn": "Seasonal stories from Garak Market and notes from the lab.",
       "tags": [
@@ -316,7 +345,10 @@
       "tagsEn": [
         "Naver Blog",
         "Seasonal Notes"
-      ]
+      ],
+      "level": "program",
+      "project": "lab",
+      "statusEn": "Blog"
     }
   ],
   "about": {

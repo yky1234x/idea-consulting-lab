@@ -1,38 +1,16 @@
 let currentLang = "ko";
-let currentFilter = "all";
 let searchQuery = "";
 let portfolioData = null;
+let modalOpener = null;
 
 const UI_TEXT = {
-  ko: {
-    eyebrow: "IDEA CONSULTING LAB",
-    aboutLabel: "ABOUT",
-    archiveLabel: "PORTFOLIO & ARCHIVE",
-    searchPlaceholder: "프로젝트·자료 검색...",
-    all: "전체",
-    market: "3D 마켓",
-    ai: "AI 자동화",
-    docs: "자료실",
-    content: "콘텐츠",
-    empty: "조건에 맞는 항목이 없습니다."
-  },
-  en: {
-    eyebrow: "IDEA CONSULTING LAB",
-    aboutLabel: "ABOUT",
-    archiveLabel: "PORTFOLIO & ARCHIVE",
-    searchPlaceholder: "Search projects & archive...",
-    all: "All",
-    market: "3D Market",
-    ai: "AI Auto",
-    docs: "Archive",
-    content: "Content",
-    empty: "No matching items found."
-  }
+  ko: { searchPlaceholder: "프로젝트·프로그램 찾기", empty: "찾는 내용이 없습니다." },
+  en: { searchPlaceholder: "Find projects & programs", empty: "Nothing found." }
 };
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=15");
+    const res = await fetch("./data/portfolio.json?v=19");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
@@ -67,7 +45,6 @@ function renderAll() {
   const t = UI_TEXT[currentLang];
   const s = portfolioData.site;
 
-  document.getElementById("heroEyebrow").textContent = t.eyebrow;
   document.getElementById("heroTitle").textContent =
     currentLang === "ko" ? s.brandKo : s.brandEn;
   document.getElementById("heroTagline").textContent =
@@ -81,17 +58,15 @@ function renderAll() {
   });
   document.getElementById("modalClose").setAttribute(
     "aria-label", currentLang === "ko" ? "닫기" : "Close");
-  document.getElementById("aboutLabel").textContent = t.aboutLabel;
   renderAbout();
   renderRequest();
   renderNotes();
   renderPeople();
-  document.getElementById("archiveLabel").textContent = t.archiveLabel;
   document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+  document.getElementById("searchInput").setAttribute("aria-label", t.searchPlaceholder);
   document.getElementById("langToggle").textContent =
     currentLang === "ko" ? "KO / en" : "ko / EN";
 
-  renderFilters();
   renderCards();
 }
 
@@ -181,40 +156,6 @@ function renderPeople() {
     .join("");
 }
 
-function renderFilters() {
-  const t = UI_TEXT[currentLang];
-  const visibleItems = portfolioData.items.filter((x) => x.visible !== false);
-  const counts = {
-    all: visibleItems.length,
-    market: visibleItems.filter((x) => x.category === "market").length,
-    ai: visibleItems.filter((x) => x.category === "ai").length,
-    docs: visibleItems.filter((x) => x.category === "docs").length,
-    content: visibleItems.filter((x) => x.category === "content").length
-  };
-
-  const tabs = [
-    { key: "all", label: `${t.all} (${counts.all})` },
-    { key: "market", label: `${t.market} (${counts.market})` },
-    { key: "ai", label: `${t.ai} (${counts.ai})` },
-    { key: "docs", label: `${t.docs} (${counts.docs})` },
-    { key: "content", label: `${t.content} (${counts.content})` }
-  ];
-
-  const container = document.getElementById("filterTabs");
-  container.innerHTML = "";
-  tabs.forEach((tab) => {
-    const btn = document.createElement("button");
-    btn.className = `filter-btn ${currentFilter === tab.key ? "active" : ""}`;
-    btn.textContent = tab.label;
-    btn.addEventListener("click", () => {
-      currentFilter = tab.key;
-      renderFilters();
-      renderCards();
-    });
-    container.appendChild(btn);
-  });
-}
-
 // 최근 업데이트 날짜: 30일이 지나면 표시하지 않습니다.
 const UPDATED_MAX_DAYS = 30;
 
@@ -223,7 +164,7 @@ function updatedHtml(item) {
   const days = (Date.now() - new Date(`${item.updated}T00:00:00+09:00`)) / 86400000;
   if (days > UPDATED_MAX_DAYS) return "";
   const label = currentLang === "ko" ? "최근 업데이트" : "Updated";
-  return `<p class="card-updated">${label} <time datetime="${item.updated}">${item.updated.replaceAll("-", ".")}</time></p>`;
+  return `<span class="updated">${label} <time datetime="${item.updated}">${item.updated.replaceAll("-", ".")}</time></span>`;
 }
 
 async function refreshDates() {
@@ -246,79 +187,74 @@ async function refreshDates() {
   }
 }
 
-// 가장 최근에 작업한 카드가 맨 위로 옵니다. 날짜가 없는 카드는 원래 순서대로 뒤에 둡니다.
+// 가장 최근에 작업한 것이 맨 위로 옵니다. 날짜가 없으면 원래 순서대로 뒤에 둡니다.
 const lastDay = (item) => [item.updated || "", item.worked || ""].sort().pop();
-const byRecent = (list) =>
+const byRecent = (list, day = lastDay) =>
   list
     .map((item, index) => ({ item, index }))
-    .sort((a, b) => lastDay(b.item).localeCompare(lastDay(a.item)) || a.index - b.index)
+    .sort((a, b) => day(b.item).localeCompare(day(a.item)) || a.index - b.index)
     .map((x) => x.item);
 
+const pick = (item, key) => (currentLang === "en" && item[`${key}En`]) || item[`${key}Ko`] || item[key];
+const matches = (item) =>
+  !searchQuery ||
+  [item.titleKo, item.titleEn, item.summaryKo, item.summaryEn, item.status, ...(item.tags || []), ...(item.tagsEn || [])]
+    .join(" ")
+    .toLowerCase()
+    .includes(searchQuery);
+
+// level 이 project 면 프로젝트, program 이면 프로그램 칸에 나옵니다. project 에는 딸린 프로젝트 id 를 적고, lab 이면 연구소 공통입니다.
 function renderCards() {
-  const grid = document.getElementById("cardGrid");
-  const visibleItems = byRecent(portfolioData.items).filter((item) => {
-    if (item.visible === false) return false;
-    if (currentFilter !== "all" && item.category !== currentFilter) return false;
-    if (searchQuery) {
-      const hay = [
-        item.titleKo,
-        item.titleEn,
-        item.summaryKo,
-        item.summaryEn,
-        ...(item.tags || []),
-        ...(item.tagsEn || [])
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (!hay.includes(searchQuery)) return false;
-    }
-    return true;
-  });
+  const ko = currentLang === "ko";
+  const shown = portfolioData.items.filter((x) => x.visible !== false);
+  const programsOf = (id) => byRecent(shown.filter((x) => x.level === "program" && x.project === id));
+  const projects = byRecent(
+    shown.filter((x) => x.level === "project"),
+    (x) => [lastDay(x), ...programsOf(x.id).map(lastDay)].sort().pop()
+  );
+  const empty = `<p class="notes-intro">${UI_TEXT[currentLang].empty}</p>`;
+  const lab = { id: "lab", titleKo: "연구소 공통", titleEn: "Across the lab" };
+  const groups = [...projects, lab].filter((g) => programsOf(g.id).length);
+  const groupOf = (x) => groups.find((g) => g.id === x.project);
 
-  if (!visibleItems.length) {
-    grid.innerHTML = `<p style="color:#9c937f;">${UI_TEXT[currentLang].empty}</p>`;
-    return;
+  // 프로젝트와 프로그램이 같은 박스를 씁니다.
+  const box = (x, label, foot) => {
+    const body = `<img src="${x.image}" alt="" loading="lazy" />
+          <span class="project-status">${label}</span>
+          <h3>${pick(x, "title")}&nbsp;<span aria-hidden="true">${x.type === "external" ? "↗" : "→"}</span></h3>
+          <p>${pick(x, "summary")}</p>`;
+    return `<article class="project">${
+      x.type === "external"
+        ? `<a class="project-main" href="${x.url}" target="_blank" rel="noopener noreferrer">${body}</a>`
+        : `<button class="project-main" type="button" data-open="${x.id}">${body}</button>`
+    }<div class="project-foot">${foot}</div></article>`;
+  };
+
+  document.getElementById("cardGrid").innerHTML =
+    projects
+      .filter((x) => matches(x) || programsOf(x.id).some(matches))
+      .map((x) => box(x, pick(x, "status"), updatedHtml(x)))
+      .join("") || empty;
+
+  // 한 프로젝트의 것이 이어지지 않게 섞습니다. 같은 프로젝트 안에서는 최근 것이 먼저입니다.
+  const queues = groups.map((g) => programsOf(g.id));
+  const mixed = [];
+  let last = null;
+  while (queues.some((q) => q.length)) {
+    const left = queues.filter((q) => q.length).sort((a, b) => b.length - a.length);
+    const next = left.find((q) => q[0].project !== last) || left[0];
+    mixed.push(next.shift());
+    last = mixed.at(-1).project;
   }
+  document.getElementById("programRoot").innerHTML =
+    mixed
+      .filter((x) => matches(x) || matches(groupOf(x)))
+      .map((x) => box(x, pick(x, "status"), `<span class="belongs">${pick(groupOf(x), "title")}</span>${updatedHtml(x)}`))
+      .join("") || empty;
 
-  grid.innerHTML = "";
-  visibleItems.forEach((item) => {
-    const isExt = item.type === "external";
-    const el = document.createElement(isExt ? "a" : "div");
-    el.className = "card";
-    if (isExt) {
-      el.href = item.url;
-      el.target = "_blank";
-      el.rel = "noopener noreferrer";
-    } else {
-      el.addEventListener("click", () => openModal(item));
-    }
-
-    const title = currentLang === "ko" ? item.titleKo : item.titleEn;
-    const summary = currentLang === "ko" ? item.summaryKo : item.summaryEn;
-    const tagsHtml = ((currentLang === "en" && item.tagsEn) || item.tags || [])
-      .map((tag) => `<span class="tag">#${tag}</span>`)
-      .join("");
-
-    const thumbSrc = item.image || "img/14.webp";
-    el.innerHTML = `
-      <div class="card-thumb-wrap">
-        <img class="card-thumb" src="${thumbSrc}" alt="${title}" loading="lazy" />
-      </div>
-      <div class="card-content">
-        <div>
-          <div class="card-top">
-            <span class="card-status">${(currentLang === "en" && item.statusEn) || item.status}</span>
-            <span class="card-arrow">${isExt ? "↗" : "→"}</span>
-          </div>
-          <h3 class="card-title">${title}</h3>
-          <p class="card-summary">${summary}</p>
-          ${updatedHtml(item)}
-        </div>
-        <div class="card-tags">${tagsHtml}</div>
-      </div>
-    `;
-    grid.appendChild(el);
-  });
+  document.querySelectorAll("[data-open]").forEach((b) =>
+    b.addEventListener("click", () => openModal(portfolioData.items.find((x) => x.id === b.dataset.open)))
+  );
 }
 
 function openModal(item) {
@@ -329,11 +265,16 @@ function openModal(item) {
     currentLang === "ko"
       ? item.detailKo || item.summaryKo
       : item.detailEn || item.summaryEn;
+  modalOpener = document.activeElement;
   document.getElementById("modalBackdrop").classList.add("open");
+  document.getElementById("modalClose").focus();
 }
 
 function closeModal() {
-  document.getElementById("modalBackdrop").classList.remove("open");
+  const box = document.getElementById("modalBackdrop");
+  if (!box.classList.contains("open")) return;
+  box.classList.remove("open");
+  modalOpener?.focus();
 }
 
 init();
