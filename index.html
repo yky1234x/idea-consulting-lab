@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css" />
-  <link rel="stylesheet" href="./style.css?v=19" />
+  <link rel="stylesheet" href="./style.css?v=21" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -66,6 +66,7 @@
   </nav>
 
   <header class="hero">
+    <button class="latch" id="latch" type="button" tabindex="-1" aria-hidden="true" hidden></button>
     <div class="container">
       <div id="heroEyebrow" class="hero-eyebrow">IDEA CONSULTING LAB</div>
       <h1 id="heroTitle">아이디어컨설팅연구소</h1>
@@ -165,6 +166,20 @@
     </div>
   </div>
 
-  <script src="./main.js?v=19"></script>
+  <dialog class="gate" id="gate" aria-labelledby="gateTitle">
+    <form id="gateForm" autocomplete="off">
+      <h2 id="gateTitle"></h2>
+      <label for="gateId"><span id="gateLabel"></span><input id="gateId" type="text" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="off" /></label>
+      <label for="gateNew" id="gateNewBox" hidden><span data-en="New ID (saved on this device only)">새 아이디 (이 기기에만 저장)</span><input id="gateNew" type="text" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="off" /></label>
+      <p id="gateMsg" role="status"></p>
+      <div>
+        <button type="button" id="gateClose" data-en="Close">닫기</button>
+        <button type="submit" id="gateGo"></button>
+      </div>
+      <button type="button" class="gate-swap" id="gateSwap"></button>
+    </form>
+  </dialog>
+
+  <script src="./main.js?v=21"></script>
 </body>
 </html>

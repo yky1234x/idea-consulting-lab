@@ -10,7 +10,7 @@ const UI_TEXT = {
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=19");
+    const res = await fetch("./data/portfolio.json?v=21");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
@@ -129,9 +129,9 @@ function renderNotes() {
   const ko = currentLang === "ko";
   document.getElementById("notesRoot").innerHTML = `
     <p class="about-lead">${ko ? "연구 중인 것들" : "What we are exploring"}</p>
-    <p class="notes-intro">${ko ? "개요만 공개합니다. 자세한 내용은 연구소 관계자만 로그인해서 볼 수 있습니다." : "Only outlines are public. Details open for lab members after signing in."}</p>
+    <p class="notes-intro">${ko ? "아직 준비 중이라 개요만 소개합니다." : "Still in progress, so only outlines are shown."}</p>
     <ul class="notes">${portfolioData.notes
-      .map((n) => `<li><span class="note-kind">${tr(n.kind)}</span><div><h3>${tr(n.title)}</h3><p>${tr(n.summary)}</p></div><a href="${portfolioData.hub}#${n.ref}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${tr(n.title)} ${ko ? "자세한 내용, 관계자 전용" : "details, members only"}">${ko ? "관계자 전용" : "Members only"} ↗</a></li>`)
+      .map((n) => `<li><span class="note-kind">${tr(n.kind)}</span><div><h3>${tr(n.title)}</h3><p>${tr(n.summary)}</p></div></li>`)
       .join("")}</ul>`;
 }
 
@@ -278,3 +278,111 @@ function closeModal() {
 }
 
 init();
+
+// 대문 사진(1280x720)의 한 지점에 스위치를 놓습니다. 화면 크기에 따라 사진이 잘려도 따라갑니다.
+// 맞는 아이디를 넣어야 주소가 풀립니다. 등록한 아이디는 그 기기에만 저장되고, 도착한 곳은 따로 로그인으로 잠겨 있습니다.
+(() => {
+  const PHOTO = [1280, 720], HANDLE = [992, 143], SAVED = "lab-window";
+  const $ = (id) => document.getElementById(id);
+  const hero = document.querySelector(".hero"), latch = $("latch"), gate = $("gate"), msg = $("gateMsg");
+  const t = (ko, en) => (currentLang === "en" ? en : ko);
+  let joining = false;
+
+  function place() {
+    const w = hero.clientWidth, h = hero.clientHeight, k = Math.max(w / PHOTO[0], h / PHOTO[1]);
+    const [px, py] = getComputedStyle(hero).backgroundPosition.split(",").pop().trim().split(" ").map((v) => parseFloat(v) / 100);
+    const x = HANDLE[0] * k + (w - PHOTO[0] * k) * px, y = HANDLE[1] * k + (h - PHOTO[1] * k) * py;
+    latch.hidden = x < 20 || x > w - 20 || y < 10 || y > h - 10;
+    latch.style.left = `${x}px`;
+    latch.style.top = `${y}px`;
+  }
+  new ResizeObserver(place).observe(hero);
+  place();
+
+  const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const text = (b) => btoa(String.fromCharCode(...new Uint8Array(b)));
+  const tidy = (s) => s.normalize("NFC").toLowerCase().replace(/\s/g, "");
+  async function keyFor(id, salt) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(tidy(id)), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 300000 }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function unlock(id, box) {
+    try {
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(box.iv) }, await keyFor(id, bytes(box.salt)), bytes(box.data));
+      const url = new TextDecoder().decode(plain);
+      return url.startsWith("https://claude.ai/") ? url : "";
+    } catch {
+      return "";
+    }
+  }
+  async function seal(id, url) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    return { salt: text(salt), iv: text(iv), data: text(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await keyFor(id, salt), new TextEncoder().encode(url))) };
+  }
+  function saved() {
+    try {
+      return JSON.parse(localStorage.getItem(SAVED));
+    } catch {
+      return null;
+    }
+  }
+  const open = async (id) => {
+    const mine = saved();
+    return (mine && (await unlock(id, mine))) || unlock(id, portfolioData.lock);
+  };
+  function show(join) {
+    joining = join;
+    $("gateTitle").textContent = join ? t("아이디 등록", "Register an ID") : t("누구세요?", "Who is it?");
+    $("gateLabel").textContent = join ? t("지금 쓰는 아이디", "Current ID") : t("아이디", "ID");
+    $("gateNewBox").hidden = !join;
+    $("gateGo").textContent = join ? t("등록하기", "Register") : t("들어가기", "Enter");
+    $("gateSwap").textContent = join ? t("돌아가기", "Back") : t("아이디 등록", "Register an ID");
+    msg.textContent = "";
+    $("gateId").value = $("gateNew").value = "";
+    $("gateId").focus();
+  }
+  latch.addEventListener("click", () => {
+    if (!portfolioData?.lock) return;
+    gate.showModal();
+    show(false);
+  });
+  $("gateClose").addEventListener("click", () => gate.close());
+  $("gateSwap").addEventListener("click", () => show(!joining));
+  $("gateForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if ($("gateGo").disabled) return;
+    const id = $("gateId").value, fresh = $("gateNew").value;
+    if (joining && tidy(fresh).length < 4) {
+      msg.textContent = t("새 아이디는 4글자 이상으로 정해 주세요.", "Use at least 4 characters.");
+      return $("gateNew").focus();
+    }
+    $("gateGo").disabled = true;
+    msg.textContent = t("확인하는 중입니다.", "Checking.");
+    const url = tidy(id) ? await open(id) : "";
+    let done = false;
+    if (url && joining) {
+      try {
+        localStorage.setItem(SAVED, JSON.stringify(await seal(fresh, url)));
+        done = Boolean(saved());
+      } catch {}
+    }
+    $("gateGo").disabled = false;
+    if (!url) {
+      msg.textContent = t("창문이 열리지 않습니다.", "The window stays shut.");
+      return $("gateId").select();
+    }
+    if (joining) {
+      if (done) show(false);
+      msg.textContent = done ? t("등록했습니다. 새 아이디를 넣어 보세요.", "Registered. Try your new ID.") : t("이 브라우저에서는 등록할 수 없습니다.", "This browser cannot save it.");
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = t("다시 열기", "Open again");
+    msg.replaceChildren(t("창문이 열렸습니다. ", "The window is open. "), a);
+    $("gateId").value = "";
+    a.click();
+  });
+})();

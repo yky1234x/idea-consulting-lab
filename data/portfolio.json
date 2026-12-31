@@ -613,10 +613,8 @@
       ]
     }
   ],
-  "hub": "https://claude.ai/artifact/47twx1DBkiDm7jMeJaFiKG",
   "notes": [
     {
-      "ref": "r5d81c3fa",
       "kind": {
         "ko": "구상",
         "en": "Idea"
@@ -631,7 +629,6 @@
       }
     },
     {
-      "ref": "rf06d51a4",
       "kind": {
         "ko": "도구",
         "en": "Tool"
@@ -646,7 +643,6 @@
       }
     },
     {
-      "ref": "ra6767ada",
       "kind": {
         "ko": "도구",
         "en": "Tool"
@@ -661,7 +657,6 @@
       }
     },
     {
-      "ref": "r2769631e",
       "kind": {
         "ko": "도구",
         "en": "Tool"
@@ -676,7 +671,6 @@
       }
     },
     {
-      "ref": "r2f235932",
       "kind": {
         "ko": "구상",
         "en": "Idea"
@@ -691,7 +685,6 @@
       }
     },
     {
-      "ref": "r602deff9",
       "kind": {
         "ko": "구상",
         "en": "Idea"
@@ -706,7 +699,6 @@
       }
     },
     {
-      "ref": "r216848db",
       "kind": {
         "ko": "구상",
         "en": "Idea"
@@ -721,7 +713,6 @@
       }
     },
     {
-      "ref": "r40e6702d",
       "kind": {
         "ko": "구상",
         "en": "Idea"
@@ -736,7 +727,6 @@
       }
     },
     {
-      "ref": "r374601e1",
       "kind": {
         "ko": "구상",
         "en": "Idea"
@@ -751,7 +741,6 @@
       }
     },
     {
-      "ref": "r9f600165",
       "kind": {
         "ko": "구상",
         "en": "Idea"
@@ -766,7 +755,6 @@
       }
     },
     {
-      "ref": "r9e10a999",
       "kind": {
         "ko": "구상",
         "en": "Idea"
@@ -784,5 +772,10 @@
   "request": {
     "formUrl": "",
     "entry": ""
+  },
+  "lock": {
+    "salt": "sXmyE7i/5e7N9oIijvjD9w==",
+    "iv": "7lxmAePqMLGFoL0j",
+    "data": "TPiSWQKeZrTUNnZhsR7abpG/PQfNUgXvCl3CwqmQtcQoRuOgxWNWk98GlplKcSwz8mY34JeFNOPYJr0MYspUT/o="
   }
 }
