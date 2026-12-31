@@ -286,7 +286,7 @@ init();
   const $ = (id) => document.getElementById(id);
   const hero = document.querySelector(".hero"), latch = $("latch"), gate = $("gate"), msg = $("gateMsg");
   const t = (ko, en) => (currentLang === "en" ? en : ko);
-  let joining = false;
+  let joining = false, opened = "";
 
   function place() {
     const w = hero.clientWidth, h = hero.clientHeight, k = Math.max(w / PHOTO[0], h / PHOTO[1]);
@@ -335,11 +335,12 @@ init();
     $("gateTitle").textContent = join ? t("아이디 등록", "Register an ID") : t("누구세요?", "Who is it?");
     $("gateLabel").textContent = join ? t("지금 쓰는 아이디", "Current ID") : t("아이디", "ID");
     $("gateNewBox").hidden = !join;
+    $("gateIdBox").hidden = join && Boolean(opened);
     $("gateGo").textContent = join ? t("등록하기", "Register") : t("들어가기", "Enter");
     $("gateSwap").textContent = join ? t("돌아가기", "Back") : t("아이디 등록", "Register an ID");
     msg.textContent = "";
     $("gateId").value = $("gateNew").value = "";
-    $("gateId").focus();
+    $(join && opened ? "gateNew" : "gateId").focus();
   }
   latch.addEventListener("click", () => {
     if (!portfolioData?.lock) return;
@@ -347,6 +348,7 @@ init();
     show(false);
   });
   $("gateClose").addEventListener("click", () => gate.close());
+  gate.addEventListener("close", () => (opened = ""));
   $("gateSwap").addEventListener("click", () => show(!joining));
   $("gateForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -358,7 +360,7 @@ init();
     }
     $("gateGo").disabled = true;
     msg.textContent = t("확인하는 중입니다.", "Checking.");
-    const url = tidy(id) ? await open(id) : "";
+    const url = joining && opened ? opened : tidy(id) ? await open(id) : "";
     let done = false;
     if (url && joining) {
       try {
@@ -376,6 +378,8 @@ init();
       msg.textContent = done ? t("등록했습니다. 새 아이디를 넣어 보세요.", "Registered. Try your new ID.") : t("이 브라우저에서는 등록할 수 없습니다.", "This browser cannot save it.");
       return;
     }
+    opened = url;
+    $("gateSwap").textContent = t("다른 아이디로 등록하기", "Register a different ID");
     const a = document.createElement("a");
     a.href = url;
     a.target = "_blank";

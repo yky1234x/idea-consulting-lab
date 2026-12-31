@@ -169,8 +169,8 @@
   <dialog class="gate" id="gate" aria-labelledby="gateTitle">
     <form id="gateForm" autocomplete="off">
       <h2 id="gateTitle"></h2>
-      <label for="gateId"><span id="gateLabel"></span><input id="gateId" type="text" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="off" /></label>
-      <label for="gateNew" id="gateNewBox" hidden><span data-en="New ID (saved on this device only)">새 아이디 (이 기기에만 저장)</span><input id="gateNew" type="text" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="off" /></label>
+      <label for="gateId" id="gateIdBox"><span id="gateLabel"></span><input id="gateId" name="window-word" type="text" maxlength="60" autocomplete="one-time-code" spellcheck="false" autocapitalize="off" /></label>
+      <label for="gateNew" id="gateNewBox" hidden><span data-en="New ID (any words, 4+ characters, no email needed)">새 아이디 (메일 주소 말고 원하는 말, 4글자 이상)</span><input id="gateNew" name="window-new-word" type="text" maxlength="60" autocomplete="one-time-code" spellcheck="false" autocapitalize="off" /></label>
       <p id="gateMsg" role="status"></p>
       <div>
         <button type="button" id="gateClose" data-en="Close">닫기</button>
@@ -180,6 +180,6 @@
     </form>
   </dialog>
 
-  <script src="./main.js?v=21"></script>
+  <script src="./main.js?v=22"></script>
 </body>
 </html>
