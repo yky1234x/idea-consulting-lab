@@ -10,7 +10,7 @@ const UI_TEXT = {
 
 async function init() {
   try {
-    const res = await fetch("./data/portfolio.json?v=21");
+    const res = await fetch("./data/portfolio.json?v=24");
     portfolioData = await res.json();
     bindEvents();
     renderAll();
@@ -131,7 +131,7 @@ function renderNotes() {
     <p class="about-lead">${ko ? "연구 중인 것들" : "What we are exploring"}</p>
     <p class="notes-intro">${ko ? "아직 준비 중이라 개요만 소개합니다." : "Still in progress, so only outlines are shown."}</p>
     <ul class="notes">${portfolioData.notes
-      .map((n) => `<li><span class="note-kind">${tr(n.kind)}</span><div><h3>${tr(n.title)}</h3><p>${tr(n.summary)}</p></div></li>`)
+      .map((n) => `<li><h3>${tr(n.title)}<span class="note-kind">${tr(n.kind)}</span></h3><p>${tr(n.summary)}</p></li>`)
       .join("")}</ul>`;
 }
 
@@ -203,6 +203,8 @@ const matches = (item) =>
     .toLowerCase()
     .includes(searchQuery);
 
+// 프로그램의 stage 는 dev(개발 중) 또는 done(완성)입니다. 칸마다 최근에 작업한 것이 맨 앞에 옵니다.
+// 프로젝트에 showPrograms 가 있으면 그 박스 안에도 딸린 프로그램 목록이 함께 나옵니다.
 // level 이 project 면 프로젝트, program 이면 프로그램 칸에 나옵니다. project 에는 딸린 프로젝트 id 를 적고, lab 이면 연구소 공통입니다.
 function renderCards() {
   const ko = currentLang === "ko";
@@ -218,7 +220,7 @@ function renderCards() {
   const groupOf = (x) => groups.find((g) => g.id === x.project);
 
   // 프로젝트와 프로그램이 같은 박스를 씁니다.
-  const box = (x, label, foot) => {
+  const box = (x, label, foot, extra = "") => {
     const body = `<img src="${x.image}" alt="" loading="lazy" />
           <span class="project-status">${label}</span>
           <h3>${pick(x, "title")}&nbsp;<span aria-hidden="true">${x.type === "external" ? "↗" : "→"}</span></h3>
@@ -227,29 +229,38 @@ function renderCards() {
       x.type === "external"
         ? `<a class="project-main" href="${x.url}" target="_blank" rel="noopener noreferrer">${body}</a>`
         : `<button class="project-main" type="button" data-open="${x.id}">${body}</button>`
-    }<div class="project-foot">${foot}</div></article>`;
+    }${extra}<div class="project-foot">${foot}</div></article>`;
+  };
+
+  const inside = (x) => {
+    const list = programsOf(x.id);
+    return list.length
+      ? `<div class="inside"><p>${ko ? "등록된 프로그램" : "Programs"}</p><ul>${list
+          .map((p) => `<li><a href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${p.image}" alt="" loading="lazy" /><span>${pick(p, "status")}<b>${pick(p, "title")}</b></span></a></li>`)
+          .join("")}</ul></div>`
+      : "";
   };
 
   document.getElementById("cardGrid").innerHTML =
     projects
       .filter((x) => matches(x) || programsOf(x.id).some(matches))
-      .map((x) => box(x, pick(x, "status"), updatedHtml(x)))
+      .map((x) => {
+        const newest = [x, ...programsOf(x.id)].map((p) => p.updated || "").sort().pop();
+        return box(x, pick(x, "status"), updatedHtml({ updated: newest }), x.showPrograms ? inside(x) : "");
+      })
       .join("") || empty;
 
-  // 한 프로젝트의 것이 이어지지 않게 섞습니다. 같은 프로젝트 안에서는 최근 것이 먼저입니다.
-  const queues = groups.map((g) => programsOf(g.id));
-  const mixed = [];
-  let last = null;
-  while (queues.some((q) => q.length)) {
-    const left = queues.filter((q) => q.length).sort((a, b) => b.length - a.length);
-    const next = left.find((q) => q[0].project !== last) || left[0];
-    mixed.push(next.shift());
-    last = mixed.at(-1).project;
-  }
+  const programs = byRecent(shown.filter((x) => x.level === "program")).filter((x) => matches(x) || matches(groupOf(x)));
   document.getElementById("programRoot").innerHTML =
-    mixed
-      .filter((x) => matches(x) || matches(groupOf(x)))
-      .map((x) => box(x, pick(x, "status"), `<span class="belongs">${pick(groupOf(x), "title")}</span>${updatedHtml(x)}`))
+    [["dev", "개발 중", "In development"], ["done", "완성", "Finished"]]
+      .map(([stage, name, nameEn]) => {
+        const list = programs.filter((x) => (x.stage || "done") === stage);
+        return list.length
+          ? `<h3 class="stage">${ko ? name : nameEn}<span>${list.length}</span></h3><div class="projects programs">${list
+              .map((x) => box(x, pick(x, "status"), `<span class="belongs">${pick(groupOf(x), "title")}</span>${updatedHtml(x)}`))
+              .join("")}</div>`
+          : "";
+      })
       .join("") || empty;
 
   document.querySelectorAll("[data-open]").forEach((b) =>

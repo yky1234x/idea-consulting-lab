@@ -35,9 +35,10 @@
         "Daily Tools",
         "Shorts"
       ],
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "level": "project",
-      "statusEn": "Preparing"
+      "statusEn": "Preparing",
+      "showPrograms": true
     },
     {
       "id": "garak-fruit-3d",
@@ -121,6 +122,32 @@
       "level": "project"
     },
     {
+      "id": "glamping-food",
+      "visible": true,
+      "category": "market",
+      "status": "구상",
+      "statusEn": "Idea",
+      "titleKo": "글램핑 푸드 컨시어지",
+      "titleEn": "Glamping Food Concierge",
+      "summaryKo": "장보기 없이 떠나는 캠핑. 예약하면 시장 식재료가 숙소로 오는 서비스입니다.",
+      "summaryEn": "Camping without the grocery run: book, and market ingredients come to your site.",
+      "tags": [
+        "글램핑",
+        "캠핑",
+        "식재료"
+      ],
+      "tagsEn": [
+        "Glamping",
+        "Camping",
+        "Food"
+      ],
+      "type": "note",
+      "detailKo": "장보기 없이 떠나는 캠핑. 예약하면 시장 식재료가 숙소로 오는 서비스입니다.\n\n아직 구상 단계이며, 자세한 내용은 협업 상담에서 안내합니다.",
+      "detailEn": "Camping without the grocery run: book, and market ingredients come to your site.\n\nThis is still an idea. Details are shared in consultation.",
+      "image": "img/15.webp",
+      "level": "project"
+    },
+    {
       "id": "ai-hq-5agents",
       "visible": true,
       "category": "ai",
@@ -143,7 +170,8 @@
       "detailEn": "People set the direction and AI helps carry it out. A person reviews every result before release.\n\nDetails are shared in consultation.",
       "statusEn": "How we work",
       "level": "program",
-      "project": "lab"
+      "project": "lab",
+      "stage": "done"
     },
     {
       "id": "cloud-pipeline",
@@ -166,7 +194,8 @@
       "detailEn": "An automatic checking system built to run online stores steadily with few hands.\n\nDetails are shared in consultation.",
       "statusEn": "Automation",
       "level": "program",
-      "project": "lab"
+      "project": "lab",
+      "stage": "done"
     },
     {
       "id": "garak-apply",
@@ -193,7 +222,8 @@
       "updated": "2026-12-23",
       "level": "program",
       "project": "garak-multi-mall",
-      "statusEn": "Apply"
+      "statusEn": "Apply",
+      "stage": "done"
     },
     {
       "id": "garak-b2b",
@@ -220,7 +250,8 @@
       "updated": "2026-12-20",
       "level": "program",
       "project": "garak-multi-mall",
-      "statusEn": "Proposal"
+      "statusEn": "Proposal",
+      "stage": "done"
     },
     {
       "id": "garak-guides",
@@ -247,7 +278,8 @@
       "updated": "2026-12-22",
       "level": "program",
       "project": "garak-multi-mall",
-      "statusEn": "Guide"
+      "statusEn": "Guide",
+      "stage": "done"
     },
     {
       "id": "garak-partners",
@@ -274,7 +306,8 @@
       "updated": "2026-12-19",
       "level": "program",
       "project": "garak-multi-mall",
-      "statusEn": "Partners"
+      "statusEn": "Partners",
+      "stage": "done"
     },
     {
       "id": "yt-garakmall3d",
@@ -298,7 +331,8 @@
       ],
       "level": "program",
       "project": "garak-multi-mall",
-      "statusEn": "YouTube"
+      "statusEn": "YouTube",
+      "stage": "done"
     },
     {
       "id": "yt-yubaksamarket",
@@ -324,7 +358,8 @@
       ],
       "level": "program",
       "project": "garak-fruit-3d",
-      "statusEn": "YouTube"
+      "statusEn": "YouTube",
+      "stage": "done"
     },
     {
       "id": "naver-blog",
@@ -348,7 +383,37 @@
       ],
       "level": "program",
       "project": "lab",
-      "statusEn": "Blog"
+      "statusEn": "Blog",
+      "stage": "done"
+    },
+    {
+      "id": "sowon-garden",
+      "visible": true,
+      "category": "content",
+      "status": "139Day",
+      "statusEn": "Day 139",
+      "titleKo": "새해 소원 나무와 양 목장",
+      "titleEn": "New Year Wish Tree and Sheep Farm",
+      "summaryKo": "나무에 복주머니를 달고 양에게 편지를 맡기는 새해 인사 페이지. 아이디어 원안 디자인GPT, 응용·제작 유상석.",
+      "summaryEn": "Hang a lucky pouch on the tree or give a sheep your letter. Original idea by 디자인GPT, adapted and built by Yoo Sang-seok.",
+      "tags": [
+        "아이디어365",
+        "새해 인사",
+        "편지"
+      ],
+      "tagsEn": [
+        "Idea365",
+        "New Year",
+        "Letters"
+      ],
+      "type": "external",
+      "url": "https://yky1234x.github.io/sowon/",
+      "image": "img/16.webp",
+      "repo": "sowon",
+      "updated": "2026-12-31",
+      "level": "program",
+      "project": "idea365",
+      "stage": "dev"
     }
   ],
   "about": {
@@ -443,38 +508,18 @@
             "en": "–1996"
           },
           "text": {
-            "ko": "신영 건축설계사무소, 건축설계 실무 약 10년",
-            "en": "About ten years of architectural design practice at Shinyoung"
+            "ko": "건축설계 실무 약 10년",
+            "en": "About ten years in architectural design"
           }
         },
         {
           "when": {
-            "ko": "1996",
-            "en": "1996"
+            "ko": "1990년대",
+            "en": "1990s"
           },
           "text": {
-            "ko": "리노베이션 회사 창업",
-            "en": "Founded a renovation company"
-          }
-        },
-        {
-          "when": {
-            "ko": "1990년대~",
-            "en": "1990s–"
-          },
-          "text": {
-            "ko": "조선기획 설립. 원형 티백 등 아이디어 상품을 만들고 이탈리아·폴란드 제조사와 직접 계약",
-            "en": "Founded Chosun Planning; developed idea products such as the round tea bag and contracted directly with makers in Italy and Poland"
-          }
-        },
-        {
-          "when": {
-            "ko": "2000~2003경",
-            "en": "c. 2000–2003"
-          },
-          "text": {
-            "ko": "㈜아이디어랩 창업. 결제 보안 카드리더기 개발, 4억 원 투자 유치",
-            "en": "Founded Idealab Co.; built a payment security card reader and raised KRW 400 million"
+            "ko": "리노베이션 회사, 조선기획 창업",
+            "en": "Founded a renovation company and Chosun Planning"
           }
         },
         {
@@ -483,8 +528,8 @@
             "en": "2000s"
           },
           "text": {
-            "ko": "평양냉면 프랜차이즈 ㈜모란각 대표이사",
-            "en": "CEO of Morangak, a Pyongyang cold-noodle franchise"
+            "ko": "㈜아이디어랩 창업, ㈜모란각 대표이사",
+            "en": "Founded Idealab Co.; CEO of Morangak"
           }
         },
         {
@@ -493,8 +538,8 @@
             "en": "2006"
           },
           "text": {
-            "ko": "MBC 라디오 〈김방희의 손에 잡히는 경제〉 고정 출연, 서울시 실전 창업스쿨 사후지도위원, 금오공대 창업 강의",
-            "en": "Regular guest on an MBC Radio economy show; mentor at Seoul City's startup school; startup lectures at Kumoh National Institute of Technology"
+            "ko": "MBC 라디오 고정 출연, 창업 강의",
+            "en": "Regular MBC Radio guest; startup lectures"
           }
         },
         {
@@ -503,8 +548,8 @@
             "en": "2009–2013"
           },
           "text": {
-            "ko": "KT 인사팀 창업 컨설턴트. 6일 합숙형 창업교육 과정 설계·운영",
-            "en": "Startup consultant in KT's HR team; designed and ran a six-day residential startup course"
+            "ko": "KT 창업 컨설턴트",
+            "en": "Startup consultant at KT"
           }
         },
         {
@@ -513,8 +558,8 @@
             "en": "c. 2019"
           },
           "text": {
-            "ko": "유튜브 아컨TV에서 매일 한 편씩 '아이디어365' 연재",
-            "en": "Ran the daily series \"Idea 365\" on the YouTube channel Akon TV"
+            "ko": "유튜브 '아이디어365' 연재",
+            "en": "YouTube series \"Idea 365\""
           }
         },
         {
@@ -523,8 +568,8 @@
             "en": "2025–"
           },
           "text": {
-            "ko": "YOOBAKSA AI 부업연구소. AI 업무 도구 5종 개발·테스트",
-            "en": "YOOBAKSA AI Side-Business Lab: building and testing five AI work tools"
+            "ko": "YOOBAKSA AI 부업연구소",
+            "en": "YOOBAKSA AI Side-Business Lab"
           }
         }
       ],
@@ -572,16 +617,6 @@
             "ko": "돗자리, 와인, 도시락을 담은 가방을 약속한 장소와 시간에 배달.",
             "en": "A bag with a mat, wine, and lunch delivered to the spot at the agreed time."
           }
-        },
-        {
-          "title": {
-            "ko": "글램핑 푸드 컨시어지",
-            "en": "Glamping food concierge"
-          },
-          "text": {
-            "ko": "장보기 없이 떠나는 캠핑. 예약하면 시장 식재료가 숙소로 배송됩니다.",
-            "en": "Camping without the grocery run: market ingredients delivered to your site when you book."
-          }
         }
       ],
       "pressLabel": {
@@ -624,8 +659,8 @@
         "en": "Yoobaksa 10-Second Deal"
       },
       "summary": {
-        "ko": "좋은 상품을 짧은 시간에 고르도록 돕는 핫딜 서비스 구상.",
-        "en": "A hot-deal service that helps people pick good products quickly."
+        "ko": "짧은 시간에 고르는 핫딜",
+        "en": "Quick hot deals"
       }
     },
     {
@@ -638,8 +673,8 @@
         "en": "Idea Factory"
       },
       "summary": {
-        "ko": "생각을 모으고 다듬는 작업 도구.",
-        "en": "A tool for collecting and refining ideas."
+        "ko": "생각을 모으고 다듬기",
+        "en": "Collect and refine ideas"
       }
     },
     {
@@ -652,8 +687,8 @@
         "en": "Shorts Maker"
       },
       "summary": {
-        "ko": "짧은 홍보 영상 제작을 돕는 도구.",
-        "en": "A tool that helps make short promotional videos."
+        "ko": "짧은 홍보 영상 만들기",
+        "en": "Make short promo videos"
       }
     },
     {
@@ -666,8 +701,8 @@
         "en": "Voice Guide"
       },
       "summary": {
-        "ko": "궁금한 것을 목소리로 안내하는 도구.",
-        "en": "A tool that answers questions by voice."
+        "ko": "목소리로 안내하기",
+        "en": "Answers by voice"
       }
     },
     {
@@ -680,8 +715,8 @@
         "en": "Architecture and AI"
       },
       "summary": {
-        "ko": "건축 일에 AI를 활용하는 방법 연구.",
-        "en": "Exploring how AI can support architectural work."
+        "ko": "건축 일에 AI 활용하기",
+        "en": "AI for architectural work"
       }
     },
     {
@@ -694,8 +729,8 @@
         "en": "Shared Library"
       },
       "summary": {
-        "ko": "유용한 자료를 나누는 공간 구상.",
-        "en": "A place for sharing useful materials."
+        "ko": "유용한 자료 나누기",
+        "en": "Share useful materials"
       }
     },
     {
@@ -708,8 +743,8 @@
         "en": "Neighborhood Shopping"
       },
       "summary": {
-        "ko": "이웃과 함께하는 장보기 서비스 구상.",
-        "en": "A shopping service for neighbors."
+        "ko": "이웃과 함께 장보기",
+        "en": "Shop with neighbors"
       }
     },
     {
@@ -722,8 +757,8 @@
         "en": "Fruit for Travelers"
       },
       "summary": {
-        "ko": "여행 온 손님에게 제철 과일을 소개하는 구상.",
-        "en": "Introducing seasonal fruit to travelers."
+        "ko": "여행객에게 제철 과일을",
+        "en": "Seasonal fruit for travelers"
       }
     },
     {
@@ -736,8 +771,8 @@
         "en": "Unusual Rides"
       },
       "summary": {
-        "ko": "개성 있는 탈것을 소개하는 구상.",
-        "en": "Introducing vehicles with character."
+        "ko": "개성 있는 탈것 소개",
+        "en": "Vehicles with character"
       }
     },
     {
@@ -750,8 +785,8 @@
         "en": "Life with Pets"
       },
       "summary": {
-        "ko": "반려동물과 함께 사는 공간 구상.",
-        "en": "Ideas for spaces shared with pets."
+        "ko": "반려동물과 사는 공간",
+        "en": "Spaces shared with pets"
       }
     },
     {
@@ -764,8 +799,8 @@
         "en": "AI Video Channel"
       },
       "summary": {
-        "ko": "AI로 만드는 영상 채널 구상.",
-        "en": "A video channel made with AI."
+        "ko": "AI로 만드는 영상",
+        "en": "Videos made with AI"
       }
     }
   ],

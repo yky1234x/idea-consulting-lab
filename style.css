@@ -292,6 +292,10 @@ body {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.about-cells.ideas {
+  grid-template-columns: repeat(4, 1fr);
+}
+
 .about-cells li {
   border-top: 1px solid #4a4032;
   padding-top: 14px;
@@ -313,7 +317,7 @@ body {
   display: grid;
   grid-template-columns: 120px 1fr;
   gap: 16px;
-  padding: 12px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--border);
   color: #d6cec0;
 }
@@ -498,24 +502,25 @@ body {
 
 .notes {
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  column-gap: 24px;
 }
 
 .notes li {
-  display: grid;
-  grid-template-columns: 64px 1fr auto;
-  gap: 16px;
-  align-items: center;
-  padding: 14px 0;
+  padding: 12px 0;
   border-top: 1px solid var(--border);
 }
 
 .note-kind {
+  margin-left: 8px;
   color: var(--accent);
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .notes h3 {
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.4;
 }
 
@@ -525,11 +530,11 @@ body {
 }
 
 @media (max-width: 640px) {
-  .notes li {
-    grid-template-columns: 1fr;
-    gap: 6px;
+  .notes {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 16px;
   }
-  }
+}
 
 [hidden] {
   display: none !important;
@@ -844,4 +849,78 @@ button.project-main {
 .gate input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.project-foot:empty {
+  display: none;
+}
+
+.stage {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.projects + .stage {
+  margin-top: 48px;
+}
+
+.stage span {
+  margin-left: 8px;
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.inside {
+  padding: 0 18px 18px;
+}
+
+.inside p {
+  margin-bottom: 8px;
+  color: #b7ad9b;
+  font-size: 15px;
+}
+
+.inside ul {
+  list-style: none;
+}
+
+.inside li + li {
+  margin-top: 8px;
+}
+
+.inside a {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.inside a:hover {
+  border-color: #5a4a35;
+}
+
+.inside a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.inside img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.inside b {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
 }
