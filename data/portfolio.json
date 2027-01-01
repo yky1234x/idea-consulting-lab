@@ -44,7 +44,7 @@
       "id": "garak-fruit-3d",
       "visible": true,
       "category": "market",
-      "status": "운영 중",
+      "status": "준비 중",
       "titleKo": "가락시장 유박사 3D 과일몰",
       "titleEn": "Garak Market Yoobaksa 3D Fruit Mall",
       "summaryKo": "그날의 과일을 산지와 당도까지 보고 고르는 3D 과일·농산물 마켓.",
@@ -65,7 +65,7 @@
       "repo": "garak-live-market",
       "updated": "2026-12-30",
       "level": "project",
-      "statusEn": "Live"
+      "statusEn": "Preparing"
     },
     {
       "id": "garak-multi-mall",
