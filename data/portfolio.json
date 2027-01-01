@@ -394,8 +394,8 @@
       "statusEn": "Day 139",
       "titleKo": "새해 소원 나무와 양 목장",
       "titleEn": "New Year Wish Tree and Sheep Farm",
-      "summaryKo": "나무에 복주머니를 달고 양에게 편지를 맡기는 새해 인사 페이지. 아이디어 원안 디자인GPT, 응용·제작 유상석.",
-      "summaryEn": "Hang a lucky pouch on the tree or give a sheep your letter. Original idea by 디자인GPT, adapted and built by Yoo Sang-seok.",
+      "summaryKo": "나무에 복주머니를 달고 양에게 편지를 맡기는 새해 인사 페이지. 설날에 맞춘 다음 버전을 준비하고 있습니다. 아이디어 원안 디자인GPT, 응용·제작 유상석.",
+      "summaryEn": "Hang a lucky pouch on the tree or give a sheep your letter. A Lunar New Year version is in the works. Original idea by 디자인GPT, adapted and built by Yoo Sang-seok.",
       "tags": [
         "아이디어365",
         "새해 인사",
@@ -410,7 +410,7 @@
       "url": "https://yky1234x.github.io/sowon/",
       "image": "img/16.webp",
       "repo": "sowon",
-      "updated": "2026-12-31",
+      "updated": "2027-01-01",
       "level": "program",
       "project": "idea365",
       "stage": "dev"
